@@ -180,6 +180,25 @@ form.formulaire{background:var(--creme);border-radius:24px;padding:32px;display:
 .formulaire input,.formulaire select{min-height:48px}
 .formulaire textarea{resize:vertical;min-height:130px}
 .cache{position:absolute;left:-9999px}
+.commande{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:start}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trois{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend{font-weight:600;font-size:14px;margin-bottom:6px}
+.formulaire label{min-width:0}
+.formulaire input,.formulaire select,.formulaire textarea{width:100%}
+.formulaire label.radio{flex-direction:row;align-items:center;gap:12px;background:var(--blanc);border:1px solid var(--sable);border-radius:12px;padding:12px 14px;font-weight:500;font-size:15px;cursor:pointer}
+.formulaire label.radio input{accent-color:var(--chocolat);width:18px;height:18px;min-height:0;padding:0;margin:0;flex:0 0 auto}
+.recap{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+.recap .couverture{max-width:260px}
+.recap dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 20px;margin:0;font-size:15px}
+.recap dt{color:var(--doux)}.recap dd{margin:0;font-weight:600;text-align:right}
+.merci{background:var(--creme);border-radius:24px;padding:36px;max-width:720px}
+.merci h2{font-size:clamp(30px,3.4vw,40px);margin:0 0 10px}
+.merci p{color:var(--doux);margin:0 0 14px}
+.autres{font-size:14px;color:var(--doux)}
+.autres a{font-weight:600;color:var(--chocolat)}
+@media (max-width:800px){.commande{grid-template-columns:1fr}.recap{position:static}.deux,.trois{grid-template-columns:1fr}}
 @media (max-width:800px){.contact{grid-template-columns:1fr;gap:40px}}
 
 footer{background:var(--chocolat);color:var(--sable);font-size:14px}
@@ -324,6 +343,54 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   </section>
 </div>
 
+<!-- COMMANDE (boutique) -->
+<div class="page" id="page-commande" data-page="commande" hidden>
+  <section class="tete-page">
+    <div class="conteneur">
+      <h1>Ma commande</h1>
+      <p>Remplis tes coordonnées pour recevoir ton article. Tu reçois tout de suite un mail de confirmation, puis le suivi de ton colis dès qu'il part.</p>
+    </div>
+  </section>
+  <section class="bloc-page">
+    <div class="conteneur">
+      <div class="commande" id="zone-commande">
+        <form class="formulaire" id="form-commande" name="commande" method="POST" data-netlify="true" netlify-honeypot="piege">
+          <input type="hidden" name="form-name" value="commande">
+          <input type="hidden" name="numero" id="cmd-numero">
+          <input type="hidden" name="prix" id="cmd-prix">
+          <p class="cache"><label>Ne pas remplir <input name="piege"></label></p>
+          <label>Article<select name="article" id="cmd-article" required></select></label>
+          <div class="deux">
+            <label>Prénom<input type="text" name="prenom" required autocomplete="given-name"></label>
+            <label>Nom<input type="text" name="nom" required autocomplete="family-name"></label>
+          </div>
+          <div class="deux">
+            <label>Adresse mail<input type="email" name="email" required autocomplete="email"></label>
+            <label>Téléphone (pour le suivi du colis)<input type="tel" name="telephone" required autocomplete="tel"></label>
+          </div>
+          <label>Adresse de livraison<input type="text" name="adresse" required autocomplete="street-address"></label>
+          <div class="trois">
+            <label>Ville<input type="text" name="ville" required autocomplete="address-level2"></label>
+            <label>Code postal<input type="text" name="code_postal" required inputmode="numeric" autocomplete="postal-code"></label>
+            <label>Complément (facultatif)<input type="text" name="complement" placeholder="Bâtiment, étage…"></label>
+          </div>
+          <fieldset>
+            <legend>Je paie par</legend>
+            <label class="radio"><input type="radio" name="paiement" value="Carte bancaire" required> Carte bancaire</label>
+            <label class="radio"><input type="radio" name="paiement" value="PayPal"> PayPal</label>
+            <label class="radio"><input type="radio" name="paiement" value="Revolut"> Revolut</label>
+          </fieldset>
+          <label>Un message pour moi (facultatif)<textarea name="message" style="min-height:90px"></textarea></label>
+          <button class="bouton plein" type="submit" id="cmd-valider">Valider ma commande</button>
+          <p class="autres" id="cmd-erreur" hidden></p>
+        </form>
+        <aside class="recap" id="cmd-recap" aria-live="polite"></aside>
+      </div>
+      <div class="merci" id="commande-ok" hidden></div>
+    </div>
+  </section>
+</div>
+
 <!-- À PROPOS -->
 <div class="page" id="page-apropos" data-page="apropos" hidden>
   <section class="bloc-page" style="padding-top:80px">
@@ -353,6 +420,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
         <div class="reseaux" id="reseaux"></div>
         <h2 class="titre-section" style="margin-top:0">Tes questions</h2>
         <details class="q"><summary>Comment je reçois mon cours ?</summary><p>En PDF par mail. Par carte, l'envoi est automatique après ton paiement. Par PayPal ou Revolut, envoie-moi un mail avec le titre du cours et je t'envoie ton PDF.</p></details>
+        <details class="q"><summary>Comment je reçois un livre ou des flashcards ?</summary><p>Clique sur « Commander » dans la boutique et remplis ton adresse : tu reçois tout de suite un mail de confirmation. J'envoie ton colis par La Poste dès réception du paiement, et La Poste te prévient par mail à chaque étape du trajet.</p></details>
         <details class="q"><summary>Je peux voir le contenu avant d'acheter ?</summary><p>Oui : chaque cours a un aperçu gratuit avec ses premières pages, et un cours par bloc est offert en entier.</p></details>
         <details class="q"><summary>Les cours suivent-ils mon programme ?</summary><p>Ils suivent le nouveau référentiel infirmier de 2026. Si tu es sur l'ancien programme de 2009, chaque unité t'indique à quelles anciennes unités elle correspond.</p></details>
         <details class="q"><summary>Je peux partager mon cours ?</summary><p>Non. Chaque cours est réservé à ton usage personnel : mon nom @réussir.son.ifsi3 figure sur toutes les pages, et la revente comme la diffusion sont interdites.</p></details>
@@ -396,6 +464,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     vinted: '',      // le lien de ton profil Vinted
     tiktok: 'https://www.tiktok.com/@réussir.son.ifsi3'
   };
+
+  // Frais de port d'un livre en euros (null = pas encore défini)
+  var LIVRAISON = null;
 
   // ===== LA BOUTIQUE =====
   // carte : lien de paiement par carte du produit ; vinted : lien de l'annonce (sinon ton profil)
@@ -570,17 +641,58 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
       return '<h2 class="titre-section">' + e(r) + '</h2><div class="rangee">' + BOUTIQUE.filter(function (p) { return p.rayon === r; }).map(function (p) {
         return '<article class="produit"><div class="couverture" style="background:' + p.fond + ';color:' + p.texte + '"><span class="petit">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="petit">@réussir.son.ifsi3</span></div>'
           + '<div><h3>' + e(p.titre) + '</h3><div class="sous">' + e(p.sous) + '</div></div><span class="prix">' + euros(p.prix) + '</span>'
-          + choixPaiement([
-              bouton(p.carte, 'Payer par carte', 'plein'),
-              bouton(LIENS.paypal, 'Payer avec PayPal'),
-              bouton(LIENS.revolut, 'Payer avec Revolut'),
-              bouton(p.vinted || LIENS.vinted, 'Acheter sur Vinted'),
-              bouton(mailAchat('Achat boutique', 'Bonjour, je souhaite acheter : ' + p.titre + '.'), 'Commander par mail')
-            ], 'Par mail, l’objet « Achat boutique » est déjà rempli. Par PayPal ou Revolut, indique le nom de l’article dans ton paiement.')
+          + '<a class="bouton plein" href="#commande" data-article="' + BOUTIQUE.indexOf(p) + '">Commander</a>'
+          + '<p class="autres">Ou bien ' + ((p.vinted || LIENS.vinted) ? '<a href="' + e(p.vinted || LIENS.vinted) + '" target="_blank" rel="noopener">achète-le sur Vinted</a>' : 'sur Vinted (bientôt)')
+          + (LIENS.mail ? ', ou <a href="' + e(mailAchat('Achat boutique', 'Bonjour, je souhaite acheter : ' + p.titre + '.')) + '">écris-moi « Achat boutique »</a>' : '') + '.</p>'
           + '</article>';
       }).join('') + '</div>';
     }).join('');
   }
+
+  // ===== COMMANDE (boutique) =====
+  var choixArticle = 0;
+  document.getElementById('boutique-contenu').addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-article]'); if (a) choixArticle = +a.dataset.article;
+  });
+  function lienPaiement(moyen, p) { return moyen === 'Carte bancaire' ? p.carte : moyen === 'PayPal' ? LIENS.paypal : LIENS.revolut; }
+  function recap() {
+    var p = BOUTIQUE[+document.getElementById('cmd-article').value] || BOUTIQUE[0];
+    document.getElementById('cmd-recap').innerHTML = '<div class="couverture" style="background:' + p.fond + ';color:' + p.texte + '"><span class="petit">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="petit">@réussir.son.ifsi3</span></div>'
+      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (LIVRAISON != null ? euros(LIVRAISON) : '[Frais de port] €') + '</dd><dt>Total</dt><dd>' + (p.prix != null && LIVRAISON != null ? euros(p.prix + LIVRAISON) : '[Total] €') + '</dd></dl>';
+  }
+  function commande() {
+    var sel = document.getElementById('cmd-article');
+    sel.innerHTML = BOUTIQUE.map(function (p, i) { return '<option value="' + i + '"' + (i === choixArticle ? ' selected' : '') + '>' + e(p.titre) + ' (' + euros(p.prix) + ')</option>'; }).join('');
+    document.getElementById('zone-commande').hidden = false;
+    document.getElementById('commande-ok').hidden = true;
+    recap();
+  }
+  document.getElementById('cmd-article').addEventListener('change', recap);
+  document.getElementById('form-commande').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target, p = BOUTIQUE[+f.article.value], d = new Date();
+    var numero = 'RSI-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    f.numero.value = numero;
+    f.prix.value = euros(p.prix);
+    var donnees = new FormData(f);
+    donnees.set('article', p.titre);
+    var bt = document.getElementById('cmd-valider'), err = document.getElementById('cmd-erreur');
+    bt.disabled = true; bt.textContent = 'Envoi en cours…'; err.hidden = true;
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(donnees).toString() })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        var moyen = f.paiement.value, lien = lienPaiement(moyen, p);
+        document.getElementById('zone-commande').hidden = true;
+        var ok = document.getElementById('commande-ok');
+        ok.innerHTML = '<h2>Merci ' + e(f.prenom.value) + ', ta commande est enregistrée</h2>'
+          + '<p>Commande n° <b>' + numero + '</b> : ' + e(p.titre) + ' (' + euros(p.prix) + '). Un mail de confirmation part à ' + e(f.email.value) + '.</p>'
+          + '<p>Il reste à payer par ' + e(moyen) + '. ' + (moyen === 'Carte bancaire' ? '' : 'Indique ton numéro de commande dans le paiement. ') + 'J’envoie ton colis dès réception du paiement, et tu recevras le suivi par mail.</p>'
+          + '<div class="ligne-boutons">' + bouton(lien, 'Payer maintenant', 'plein') + '<a class="bouton vide" href="#boutique">Retour à la boutique</a></div>';
+        ok.hidden = false; f.reset(); window.scrollTo(0, 0);
+      })
+      .catch(function () { err.textContent = 'La commande n’a pas pu être envoyée. Vérifie ta connexion et réessaie, ou écris-moi depuis l’onglet Contact.'; err.hidden = false; })
+      .finally(function () { bt.disabled = false; bt.textContent = 'Valider ma commande'; });
+  });
 
   // ===== OFFRES =====
   function offres() {
@@ -615,7 +727,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
       + ligne(I.revolut, 'Revolut', 'Indique le titre du cours dans ton paiement, je t’envoie ton PDF par mail.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
       + '</div>'
       + '<div class="moyen-liste"><h2>Pour la boutique</h2><p>Les flashcards et les livres sur les études d\u2019infirmière.</p>'
-      + ligne(I.carte, 'Carte bancaire', 'Directement sur la page de paiement sécurisée, depuis le bouton « Acheter » de chaque article.', '')
+      + ligne(I.carte, 'Carte bancaire', 'Clique sur « Commander », remplis ton adresse, puis paie sur la page de paiement sécurisée.', '')
       + ligne(I.paypal, 'PayPal', 'Indique le nom de l’article dans ton paiement.', bouton(LIENS.paypal, 'Ouvrir PayPal'))
       + ligne(I.revolut, 'Revolut', 'Indique le nom de l’article dans ton paiement.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
       + ligne(I.vinted, 'Vinted', 'Retrouve mes articles sur mon profil Vinted.', bouton(LIENS.vinted, 'Voir mon Vinted'))
@@ -638,15 +750,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   }
 
   // ===== NAVIGATION PAR ONGLETS =====
-  var PAGES = ['accueil', 'formations', 'boutique', 'offres', 'paiement', 'apropos', 'contact'];
+  var PAGES = ['accueil', 'formations', 'boutique', 'offres', 'paiement', 'apropos', 'contact', 'commande'];
   function afficher() {
     var nom = location.hash.replace('#', '') || 'accueil';
     if (PAGES.indexOf(nom) < 0) nom = 'accueil';
     document.querySelectorAll('.page').forEach(function (p) { p.hidden = p.dataset.page !== nom; });
     document.querySelectorAll('nav.onglets a').forEach(function (a) {
-      if (a.getAttribute('href') === '#' + nom) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.getAttribute('href') === '#' + (nom === 'commande' ? 'boutique' : nom)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (nom === 'formations') formations();
+    if (nom === 'commande') commande();
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', afficher);
