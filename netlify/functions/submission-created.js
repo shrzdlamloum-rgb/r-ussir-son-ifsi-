@@ -26,12 +26,14 @@ function bonDeCommande(c, date) {
   </tr></table>
 
   <h2 style="font-family:Georgia,serif;margin:28px 0 8px">Article</h2>
-  <table style="width:100%;font-size:15px">${ligne('Article', c.article)}${ligne('Prix', c.prix)}${ligne('Paiement prévu', c.paiement)}</table>
+  <table style="width:100%;font-size:15px">${ligne('Article', c.article)}${ligne('Prix', c.prix)}${ligne('Paiement prévu', c.paiement)}${ligne('Livraison', c.livraison)}</table>
 
   <h2 style="font-family:Georgia,serif;margin:28px 0 8px">Acheteur</h2>
   <table style="width:100%;font-size:15px">${ligne('Nom', `${c.prenom} ${c.nom}`)}${ligne('Mail', c.email)}${ligne('Téléphone', c.telephone)}</table>
 
-  <h2 style="font-family:Georgia,serif;margin:28px 0 8px">Adresse d'envoi</h2>
+  ${c.point_relais ? `<h2 style="font-family:Georgia,serif;margin:28px 0 8px">Point relais choisi</h2>
+  <div style="border:2px solid ${CHOCOLAT};border-radius:10px;padding:14px 22px;font-size:16px;line-height:1.5;margin-bottom:8px"><b>${echapper(c.livraison)}</b><br>${echapper(c.point_relais)}</div>` : ''}
+  <h2 style="font-family:Georgia,serif;margin:28px 0 8px">Adresse de l'acheteur</h2>
   <div style="border:2px dashed ${CHOCOLAT};border-radius:10px;padding:18px 22px;font-size:17px;line-height:1.5">
     <b>${echapper(c.prenom)} ${echapper(c.nom)}</b><br>${echapper(c.adresse)}<br>${c.complement ? echapper(c.complement) + '<br>' : ''}${echapper(c.code_postal)} ${echapper(c.ville)}<br>${echapper(c.telephone)}
   </div>
@@ -42,7 +44,10 @@ function bonDeCommande(c, date) {
     <tr><td style="padding:10px 0;width:50%">☐ Paiement reçu le : ____ / ____ / ________</td><td>☐ Colis envoyé le : ____ / ____ / ________</td></tr>
     <tr><td colspan="2" style="padding:10px 0">Numéro de suivi : ______________________________________________</td></tr>
   </table>
-  <p style="margin-top:28px;font-size:13px;color:${NOISETTE}">Astuce : en créant l'étiquette Colissimo, indique le mail et le téléphone de l'acheteur, La Poste le préviendra à chaque étape du trajet.</p>
+  <div style="margin-top:28px;background:${CREME};border-radius:10px;padding:14px 18px;font-size:13px;line-height:1.6">
+    <b>Pour l'étiquette :</b> crée-la sur le site du transporteur (${echapper(c.livraison)}) ou sur un comparateur comme Boxtal, en recopiant ${c.point_relais ? 'le point relais et ' : ''}les coordonnées ci-dessus.
+    Indique toujours <b>le mail et le téléphone de l'acheteur</b> : le transporteur lui enverra le suivi du colis.
+  </div>
 </div></body></html>`;
 }
 
@@ -55,10 +60,10 @@ function confirmation(c) {
     <p style="margin:0 0 18px;line-height:1.6">Voici le récapitulatif de ta commande n° <b>${echapper(c.numero)}</b>.</p>
     <table style="width:100%;font-size:15px;border-top:1px solid ${SABLE};border-bottom:1px solid ${SABLE};margin-bottom:18px">
       ${ligne('Article', c.article)}${ligne('Prix', c.prix)}${ligne('Paiement', c.paiement)}
-      ${ligne('Livraison à', `${c.adresse}, ${c.code_postal} ${c.ville}`)}
+      ${ligne('Livraison', c.livraison)}${c.point_relais ? ligne('Point relais', c.point_relais) : ligne('Livraison à', `${c.adresse}, ${c.code_postal} ${c.ville}`)}
     </table>
     <p style="margin:0 0 12px;line-height:1.6">Je prépare ton colis dès réception de ton paiement${c.paiement !== 'Carte bancaire' ? ` (pense à indiquer ton numéro de commande <b>${echapper(c.numero)}</b> dans ton paiement ${echapper(c.paiement)})` : ''}.</p>
-    <p style="margin:0 0 12px;line-height:1.6">Dès que ton colis part, La Poste t'envoie un mail avec son numéro de suivi, puis te prévient à chaque étape jusqu'à la livraison.</p>
+    <p style="margin:0 0 12px;line-height:1.6">Dès que ton colis part, le transporteur t'envoie un mail avec son numéro de suivi, puis te prévient à chaque étape jusqu'à la livraison.</p>
     <p style="margin:0;line-height:1.6">Une question ? Réponds simplement à ce mail.</p>
   </div>
   <p style="font-size:13px;color:${NOISETTE};margin-top:20px">@réussir.son.ifsi3</p>

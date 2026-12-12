@@ -186,6 +186,7 @@ form.formulaire{background:var(--creme);border-radius:24px;padding:32px;display:
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 legend{font-weight:600;font-size:14px;margin-bottom:6px}
 .formulaire label{min-width:0}
+.radio .frais{margin-left:auto;font-weight:700}
 .formulaire input,.formulaire select,.formulaire textarea{width:100%}
 .formulaire label.radio{flex-direction:row;align-items:center;gap:12px;background:var(--blanc);border:1px solid var(--sable);border-radius:12px;padding:12px 14px;font-weight:500;font-size:15px;cursor:pointer}
 .formulaire label.radio input{accent-color:var(--chocolat);width:18px;height:18px;min-height:0;padding:0;margin:0;flex:0 0 auto}
@@ -374,6 +375,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
             <label>Code postal<input type="text" name="code_postal" required inputmode="numeric" autocomplete="postal-code"></label>
             <label>Complément (facultatif)<input type="text" name="complement" placeholder="Bâtiment, étage…"></label>
           </div>
+          <fieldset id="cmd-livraisons">
+            <legend>Je suis livré(e) par</legend>
+            <label class="radio"><input type="radio" name="livraison" value="Mondial Relay, en point relais" required> Mondial Relay, en point relais <span class="frais" data-frais="0"></span></label>
+            <label class="radio"><input type="radio" name="livraison" value="Chronopost, en point relais"> Chronopost, en point relais <span class="frais" data-frais="1"></span></label>
+            <label class="radio"><input type="radio" name="livraison" value="Colissimo, à domicile"> Colissimo, à domicile <span class="frais" data-frais="2"></span></label>
+          </fieldset>
+          <div id="zone-relais" hidden>
+            <label>Mon point relais (nom et adresse)<input type="text" name="point_relais" id="cmd-relais" placeholder="Exemple : Tabac de la Gare, 3 avenue de la Gare, 38300 Bourgoin-Jallieu"></label>
+            <p class="autres" id="aide-relais"></p>
+          </div>
           <fieldset>
             <legend>Je paie par</legend>
             <label class="radio"><input type="radio" name="paiement" value="Carte bancaire" required> Carte bancaire</label>
@@ -420,7 +431,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
         <div class="reseaux" id="reseaux"></div>
         <h2 class="titre-section" style="margin-top:0">Tes questions</h2>
         <details class="q"><summary>Comment je reçois mon cours ?</summary><p>En PDF par mail. Par carte, l'envoi est automatique après ton paiement. Par PayPal ou Revolut, envoie-moi un mail avec le titre du cours et je t'envoie ton PDF.</p></details>
-        <details class="q"><summary>Comment je reçois un livre ou des flashcards ?</summary><p>Clique sur « Commander » dans la boutique et remplis ton adresse : tu reçois tout de suite un mail de confirmation. J'envoie ton colis par La Poste dès réception du paiement, et La Poste te prévient par mail à chaque étape du trajet.</p></details>
+        <details class="q"><summary>Comment je reçois un livre ou des flashcards ?</summary><p>Clique sur « Commander » dans la boutique, choisis Mondial Relay, Chronopost ou Colissimo, et remplis ton adresse : tu reçois tout de suite un mail de confirmation. J'envoie ton colis dès réception du paiement, et le transporteur te prévient par mail à chaque étape du trajet.</p></details>
         <details class="q"><summary>Je peux voir le contenu avant d'acheter ?</summary><p>Oui : chaque cours a un aperçu gratuit avec ses premières pages, et un cours par bloc est offert en entier.</p></details>
         <details class="q"><summary>Les cours suivent-ils mon programme ?</summary><p>Ils suivent le nouveau référentiel infirmier de 2026. Si tu es sur l'ancien programme de 2009, chaque unité t'indique à quelles anciennes unités elle correspond.</p></details>
         <details class="q"><summary>Je peux partager mon cours ?</summary><p>Non. Chaque cours est réservé à ton usage personnel : mon nom @réussir.son.ifsi3 figure sur toutes les pages, et la revente comme la diffusion sont interdites.</p></details>
@@ -465,8 +476,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     tiktok: 'https://www.tiktok.com/@réussir.son.ifsi3'
   };
 
-  // Frais de port d'un livre en euros (null = pas encore défini)
-  var LIVRAISON = null;
+  // Modes de livraison : frais de port en euros (null = pas encore défini)
+  var LIVRAISONS = [
+    { nom: 'Mondial Relay, en point relais', frais: null, relais: true, recherche: 'https://www.mondialrelay.fr' },
+    { nom: 'Chronopost, en point relais', frais: null, relais: true, recherche: 'https://www.chronopost.fr' },
+    { nom: 'Colissimo, à domicile', frais: null, relais: false }
+  ];
 
   // ===== LA BOUTIQUE =====
   // carte : lien de paiement par carte du produit ; vinted : lien de l'annonce (sinon ton profil)
@@ -655,10 +670,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     var a = ev.target.closest('[data-article]'); if (a) choixArticle = +a.dataset.article;
   });
   function lienPaiement(moyen, p) { return moyen === 'Carte bancaire' ? p.carte : moyen === 'PayPal' ? LIENS.paypal : LIENS.revolut; }
+  function livraisonChoisie() {
+    var r = document.querySelector('#form-commande input[name=livraison]:checked');
+    return r ? LIVRAISONS.filter(function (l) { return l.nom === r.value; })[0] : null;
+  }
   function recap() {
     var p = BOUTIQUE[+document.getElementById('cmd-article').value] || BOUTIQUE[0];
+    var l = livraisonChoisie(), LIVRAISON = l ? l.frais : null;
+    document.querySelectorAll('.frais').forEach(function (s) { var x = LIVRAISONS[+s.dataset.frais]; s.textContent = x.frais != null ? euros(x.frais) : ''; });
+    var zone = document.getElementById('zone-relais'), champ = document.getElementById('cmd-relais');
+    zone.hidden = !(l && l.relais); champ.required = !!(l && l.relais);
+    if (l && l.relais) document.getElementById('aide-relais').innerHTML = 'Trouve le point relais le plus proche de chez toi sur <a href="' + l.recherche + '" target="_blank" rel="noopener">le site de ' + l.nom.split(',')[0] + '</a>, puis recopie son nom et son adresse ici.';
     document.getElementById('cmd-recap').innerHTML = '<div class="couverture" style="background:' + p.fond + ';color:' + p.texte + '"><span class="petit">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="petit">@réussir.son.ifsi3</span></div>'
-      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (LIVRAISON != null ? euros(LIVRAISON) : '[Frais de port] €') + '</dd><dt>Total</dt><dd>' + (p.prix != null && LIVRAISON != null ? euros(p.prix + LIVRAISON) : '[Total] €') + '</dd></dl>';
+      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (!l ? 'À choisir' : LIVRAISON != null ? euros(LIVRAISON) : '[Frais de port] €') + '</dd><dt>Total</dt><dd>' + (p.prix != null && LIVRAISON != null ? euros(p.prix + LIVRAISON) : '[Total] €') + '</dd></dl>';
   }
   function commande() {
     var sel = document.getElementById('cmd-article');
@@ -668,12 +692,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     recap();
   }
   document.getElementById('cmd-article').addEventListener('change', recap);
+  document.getElementById('cmd-livraisons').addEventListener('change', recap);
   document.getElementById('form-commande').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = ev.target, p = BOUTIQUE[+f.article.value], d = new Date();
     var numero = 'RSI-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     f.numero.value = numero;
-    f.prix.value = euros(p.prix);
+    var l = livraisonChoisie();
+    f.prix.value = euros(p.prix) + (l && l.frais != null ? ' + ' + euros(l.frais) + ' de livraison' : '');
+    if (!(l && l.relais)) f.point_relais.value = '';
     var donnees = new FormData(f);
     donnees.set('article', p.titre);
     var bt = document.getElementById('cmd-valider'), err = document.getElementById('cmd-erreur');
@@ -685,7 +712,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
         document.getElementById('zone-commande').hidden = true;
         var ok = document.getElementById('commande-ok');
         ok.innerHTML = '<h2>Merci ' + e(f.prenom.value) + ', ta commande est enregistrée</h2>'
-          + '<p>Commande n° <b>' + numero + '</b> : ' + e(p.titre) + ' (' + euros(p.prix) + '). Un mail de confirmation part à ' + e(f.email.value) + '.</p>'
+          + '<p>Commande n° <b>' + numero + '</b> : ' + e(p.titre) + ' (' + euros(p.prix) + '), livré par ' + e(f.livraison.value) + '. Un mail de confirmation part à ' + e(f.email.value) + '.</p>'
           + '<p>Il reste à payer par ' + e(moyen) + '. ' + (moyen === 'Carte bancaire' ? '' : 'Indique ton numéro de commande dans le paiement. ') + 'J’envoie ton colis dès réception du paiement, et tu recevras le suivi par mail.</p>'
           + '<div class="ligne-boutons">' + bouton(lien, 'Payer maintenant', 'plein') + '<a class="bouton vide" href="#boutique">Retour à la boutique</a></div>';
         ok.hidden = false; f.reset(); window.scrollTo(0, 0);
