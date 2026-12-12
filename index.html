@@ -359,6 +359,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
           <input type="hidden" name="form-name" value="commande">
           <input type="hidden" name="numero" id="cmd-numero">
           <input type="hidden" name="prix" id="cmd-prix">
+          <input type="hidden" name="protection">
           <p class="cache"><label>Ne pas remplir <input name="piege"></label></p>
           <label>Article<select name="article" id="cmd-article" required></select></label>
           <div class="deux">
@@ -477,10 +478,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   };
 
   // Modes de livraison : frais de port en euros (null = pas encore défini)
+  // Tarifs publics 2026 des transporteurs pour un colis jusqu'à 1 kg (un livre).
+  // protection = option d'assurance du transporteur, ajoutée à chaque commande ; couverture = indemnisation maximale.
   var LIVRAISONS = [
-    { nom: 'Mondial Relay, en point relais', frais: null, relais: true, recherche: 'https://www.mondialrelay.fr' },
-    { nom: 'Chronopost, en point relais', frais: null, relais: true, recherche: 'https://www.chronopost.fr' },
-    { nom: 'Colissimo, à domicile', frais: null, relais: false }
+    { nom: 'Mondial Relay, en point relais', frais: 5.99, protection: 2, couverture: 50, relais: true, recherche: 'https://www.mondialrelay.fr' },
+    { nom: 'Chronopost, en point relais', frais: 4.5, protection: 6.1, couverture: 500, relais: true, recherche: 'https://www.chronopost.fr' },
+    { nom: 'Colissimo, à domicile', frais: 9.59, protection: 3.3, couverture: 50, relais: false }
   ];
 
   // ===== LA BOUTIQUE =====
@@ -677,12 +680,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   function recap() {
     var p = BOUTIQUE[+document.getElementById('cmd-article').value] || BOUTIQUE[0];
     var l = livraisonChoisie(), LIVRAISON = l ? l.frais : null;
-    document.querySelectorAll('.frais').forEach(function (s) { var x = LIVRAISONS[+s.dataset.frais]; s.textContent = x.frais != null ? euros(x.frais) : ''; });
+    document.querySelectorAll('.frais').forEach(function (s) { var x = LIVRAISONS[+s.dataset.frais]; s.textContent = euros(x.frais + x.protection); });
     var zone = document.getElementById('zone-relais'), champ = document.getElementById('cmd-relais');
     zone.hidden = !(l && l.relais); champ.required = !!(l && l.relais);
     if (l && l.relais) document.getElementById('aide-relais').innerHTML = 'Trouve le point relais le plus proche de chez toi sur <a href="' + l.recherche + '" target="_blank" rel="noopener">le site de ' + l.nom.split(',')[0] + '</a>, puis recopie son nom et son adresse ici.';
     document.getElementById('cmd-recap').innerHTML = '<div class="couverture" style="background:' + p.fond + ';color:' + p.texte + '"><span class="petit">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="petit">@réussir.son.ifsi3</span></div>'
-      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (!l ? 'À choisir' : LIVRAISON != null ? euros(LIVRAISON) : '[Frais de port] €') + '</dd><dt>Total</dt><dd>' + (p.prix != null && LIVRAISON != null ? euros(p.prix + LIVRAISON) : '[Total] €') + '</dd></dl>';
+      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (l ? euros(l.frais) : 'À choisir') + '</dd><dt>Protection colis</dt><dd>' + (l ? euros(l.protection) : 'À choisir') + '</dd><dt>Total</dt><dd>' + (p.prix != null && l ? euros(Math.round((p.prix + l.frais + l.protection) * 100) / 100) : '[Total] €') + '</dd></dl>'
+      + (l ? '<p class="autres">La protection colis te rembourse jusqu\u2019à ' + l.couverture + ' € si ton colis est perdu ou abîmé.</p>' : '');
   }
   function commande() {
     var sel = document.getElementById('cmd-article');
@@ -699,7 +703,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     var numero = 'RSI-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     f.numero.value = numero;
     var l = livraisonChoisie();
-    f.prix.value = euros(p.prix) + (l && l.frais != null ? ' + ' + euros(l.frais) + ' de livraison' : '');
+    f.prix.value = euros(p.prix) + ' + ' + euros(l.frais) + ' de livraison + ' + euros(l.protection) + ' de protection colis = ' + euros(Math.round(((p.prix || 0) + l.frais + l.protection) * 100) / 100);
+    f.protection.value = 'Option assurance du transporteur, ' + euros(l.protection) + ', indemnisation jusqu\u2019à ' + l.couverture + ' €';
     if (!(l && l.relais)) f.point_relais.value = '';
     var donnees = new FormData(f);
     donnees.set('article', p.titre);
@@ -712,7 +717,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
         document.getElementById('zone-commande').hidden = true;
         var ok = document.getElementById('commande-ok');
         ok.innerHTML = '<h2>Merci ' + e(f.prenom.value) + ', ta commande est enregistrée</h2>'
-          + '<p>Commande n° <b>' + numero + '</b> : ' + e(p.titre) + ' (' + euros(p.prix) + '), livré par ' + e(f.livraison.value) + '. Un mail de confirmation part à ' + e(f.email.value) + '.</p>'
+          + '<p>Commande n° <b>' + numero + '</b> : ' + e(p.titre) + ', livré par ' + e(f.livraison.value) + ', avec protection colis. Total : ' + e(f.prix.value.split('= ').pop()) + '. Un mail de confirmation part à ' + e(f.email.value) + '.</p>'
           + '<p>Il reste à payer par ' + e(moyen) + '. ' + (moyen === 'Carte bancaire' ? '' : 'Indique ton numéro de commande dans le paiement. ') + 'J’envoie ton colis dès réception du paiement, et tu recevras le suivi par mail.</p>'
           + '<div class="ligne-boutons">' + bouton(lien, 'Payer maintenant', 'plein') + '<a class="bouton vide" href="#boutique">Retour à la boutique</a></div>';
         ok.hidden = false; f.reset(); window.scrollTo(0, 0);

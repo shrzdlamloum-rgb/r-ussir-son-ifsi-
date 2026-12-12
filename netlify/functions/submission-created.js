@@ -26,7 +26,7 @@ function bonDeCommande(c, date) {
   </tr></table>
 
   <h2 style="font-family:Georgia,serif;margin:28px 0 8px">Article</h2>
-  <table style="width:100%;font-size:15px">${ligne('Article', c.article)}${ligne('Prix', c.prix)}${ligne('Paiement prévu', c.paiement)}${ligne('Livraison', c.livraison)}</table>
+  <table style="width:100%;font-size:15px">${ligne('Article', c.article)}${ligne('Prix', c.prix)}${ligne('Paiement prévu', c.paiement)}${ligne('Livraison', c.livraison)}${c.protection ? ligne('Protection colis', c.protection) : ''}</table>
 
   <h2 style="font-family:Georgia,serif;margin:28px 0 8px">Acheteur</h2>
   <table style="width:100%;font-size:15px">${ligne('Nom', `${c.prenom} ${c.nom}`)}${ligne('Mail', c.email)}${ligne('Téléphone', c.telephone)}</table>
@@ -46,7 +46,7 @@ function bonDeCommande(c, date) {
   </table>
   <div style="margin-top:28px;background:${CREME};border-radius:10px;padding:14px 18px;font-size:13px;line-height:1.6">
     <b>Pour l'étiquette :</b> crée-la sur le site du transporteur (${echapper(c.livraison)}) ou sur un comparateur comme Boxtal, en recopiant ${c.point_relais ? 'le point relais et ' : ''}les coordonnées ci-dessus.
-    Indique toujours <b>le mail et le téléphone de l'acheteur</b> : le transporteur lui enverra le suivi du colis.
+    Indique toujours <b>le mail et le téléphone de l'acheteur</b> : le transporteur lui enverra le suivi du colis.${c.protection ? `<br><b>Protection colis payée par l'acheteur :</b> coche l'option assurance en créant l'étiquette (${echapper(c.protection)}).` : ''}
   </div>
 </div></body></html>`;
 }
@@ -60,7 +60,7 @@ function confirmation(c) {
     <p style="margin:0 0 18px;line-height:1.6">Voici le récapitulatif de ta commande n° <b>${echapper(c.numero)}</b>.</p>
     <table style="width:100%;font-size:15px;border-top:1px solid ${SABLE};border-bottom:1px solid ${SABLE};margin-bottom:18px">
       ${ligne('Article', c.article)}${ligne('Prix', c.prix)}${ligne('Paiement', c.paiement)}
-      ${ligne('Livraison', c.livraison)}${c.point_relais ? ligne('Point relais', c.point_relais) : ligne('Livraison à', `${c.adresse}, ${c.code_postal} ${c.ville}`)}
+      ${ligne('Livraison', c.livraison)}${c.protection ? ligne('Protection colis', 'incluse') : ''}${c.point_relais ? ligne('Point relais', c.point_relais) : ligne('Livraison à', `${c.adresse}, ${c.code_postal} ${c.ville}`)}
     </table>
     <p style="margin:0 0 12px;line-height:1.6">Je prépare ton colis dès réception de ton paiement${c.paiement !== 'Carte bancaire' ? ` (pense à indiquer ton numéro de commande <b>${echapper(c.numero)}</b> dans ton paiement ${echapper(c.paiement)})` : ''}.</p>
     <p style="margin:0 0 12px;line-height:1.6">Dès que ton colis part, le transporteur t'envoie un mail avec son numéro de suivi, puis te prévient à chaque étape jusqu'à la livraison.</p>
