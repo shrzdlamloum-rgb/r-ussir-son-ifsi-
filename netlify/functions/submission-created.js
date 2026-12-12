@@ -3,12 +3,8 @@
 //   1. à la vendeuse : un bon de commande prêt à imprimer ;
 //   2. à l'acheteur : un mail de confirmation de sa commande.
 //
-// Réglages à mettre dans Netlify (Project configuration > Environment variables) :
-//   MAIL_SERVEUR      serveur d'envoi du mail (par exemple smtp.gmail.com ou smtp.mail.me.com)
-//   MAIL_PORT         en général 587
-//   MAIL_ADRESSE      ton adresse mail pro (celle qui envoie les mails)
-//   MAIL_MOT_DE_PASSE mot de passe d'application de cette adresse (jamais ton mot de passe habituel)
-//   MAIL_VENDEUSE     l'adresse qui reçoit les bons de commande (souvent la même que MAIL_ADRESSE)
+// Seul réglage à mettre dans Netlify (Project configuration > Environment variables) :
+//   MAIL_MOT_DE_PASSE  mot de passe pour application du compte Apple (jamais le mot de passe habituel)
 
 const nodemailer = require('nodemailer');
 
@@ -73,7 +69,12 @@ exports.handler = async (event) => {
   const { payload } = JSON.parse(event.body);
   if (!payload || payload.form_name !== 'commande') return { statusCode: 200 };
 
-  const { MAIL_SERVEUR, MAIL_PORT, MAIL_ADRESSE, MAIL_MOT_DE_PASSE, MAIL_VENDEUSE } = process.env;
+  // Réglages iCloud écrits ici (ils ne sont pas secrets) ; seul le mot de passe d'application vient de Netlify.
+  const MAIL_SERVEUR = 'smtp.mail.me.com';
+  const MAIL_PORT = 587;
+  const MAIL_ADRESSE = 'shrzd.lamloum@icloud.com';
+  const MAIL_VENDEUSE = 'shrzd.lamloum@icloud.com';
+  const { MAIL_MOT_DE_PASSE } = process.env;
   if (!MAIL_SERVEUR || !MAIL_ADRESSE || !MAIL_MOT_DE_PASSE) {
     console.log('Commande reçue, mais l\'envoi des mails n\'est pas encore réglé.');
     return { statusCode: 200 };
