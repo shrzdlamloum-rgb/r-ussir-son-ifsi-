@@ -478,19 +478,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   };
 
   // Modes de livraison : frais de port en euros (null = pas encore défini)
-  // Tarifs publics 2026 des transporteurs pour un colis jusqu'à 1 kg (un livre).
+  // Tarifs publics 2026 des transporteurs, selon le poids de l'article :
+  //   leger = jusqu'à 500 g (flashcards), normal = jusqu'à 1 kg (livre).
   // protection = option d'assurance du transporteur, ajoutée à chaque commande ; couverture = indemnisation maximale.
   var LIVRAISONS = [
-    { nom: 'Mondial Relay, en point relais', frais: 5.99, protection: 2, couverture: 50, relais: true, recherche: 'https://www.mondialrelay.fr' },
-    { nom: 'Chronopost, en point relais', frais: 4.5, protection: 6.1, couverture: 500, relais: true, recherche: 'https://www.chronopost.fr' },
-    { nom: 'Colissimo, à domicile', frais: 9.59, protection: 3.3, couverture: 50, relais: false }
+    { nom: 'Mondial Relay, en point relais', frais: { leger: 4.15, normal: 5.99 }, protection: 2, couverture: 50, relais: true, recherche: 'https://www.mondialrelay.fr' },
+    { nom: 'Chronopost, en point relais', frais: { leger: 4.5, normal: 4.5 }, protection: 6.1, couverture: 500, relais: true, recherche: 'https://www.chronopost.fr' },
+    { nom: 'Colissimo, à domicile', frais: { leger: 7.59, normal: 9.59 }, protection: 3.3, couverture: 50, relais: false }
   ];
+  function fraisDe(l, p) { return l.frais[(p && p.poids) || 'normal']; }
 
   // ===== LA BOUTIQUE =====
   // carte : lien de paiement par carte du produit ; vinted : lien de l'annonce (sinon ton profil)
   var BOUTIQUE = [
-    { rayon: 'Flashcards', titre: '[Nom de tes flashcards]', sous: '[Ce qu’elles contiennent]', prix: null, fond: '#EBC8C0', texte: '#3B2620', carte: '', vinted: '' },
-    { rayon: 'Livres sur les études d\u2019infirmière', titre: '[Titre du livre]', sous: '[Auteur, édition et état du livre]', prix: null, fond: '#3B2620', texte: '#F6EEE4', carte: '', vinted: '' }
+    { rayon: 'Flashcards', titre: '[Nom de tes flashcards]', sous: '[Ce qu’elles contiennent]', prix: null, poids: 'leger', fond: '#EBC8C0', texte: '#3B2620', carte: '', vinted: '' },
+    { rayon: 'Livres sur les études d\u2019infirmière', titre: '[Titre du livre]', sous: '[Auteur, édition et état du livre]', prix: null, poids: 'normal', fond: '#3B2620', texte: '#F6EEE4', carte: '', vinted: '' }
   ];
 
   // ===== LES FORMATIONS =====
@@ -680,12 +682,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   function recap() {
     var p = BOUTIQUE[+document.getElementById('cmd-article').value] || BOUTIQUE[0];
     var l = livraisonChoisie(), LIVRAISON = l ? l.frais : null;
-    document.querySelectorAll('.frais').forEach(function (s) { var x = LIVRAISONS[+s.dataset.frais]; s.textContent = euros(x.frais + x.protection); });
+    document.querySelectorAll('.frais').forEach(function (s) { var x = LIVRAISONS[+s.dataset.frais]; s.textContent = euros(Math.round((fraisDe(x, p) + x.protection) * 100) / 100); });
     var zone = document.getElementById('zone-relais'), champ = document.getElementById('cmd-relais');
     zone.hidden = !(l && l.relais); champ.required = !!(l && l.relais);
     if (l && l.relais) document.getElementById('aide-relais').innerHTML = 'Trouve le point relais le plus proche de chez toi sur <a href="' + l.recherche + '" target="_blank" rel="noopener">le site de ' + l.nom.split(',')[0] + '</a>, puis recopie son nom et son adresse ici.';
     document.getElementById('cmd-recap').innerHTML = '<div class="couverture" style="background:' + p.fond + ';color:' + p.texte + '"><span class="petit">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="petit">@réussir.son.ifsi3</span></div>'
-      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (l ? euros(l.frais) : 'À choisir') + '</dd><dt>Protection colis</dt><dd>' + (l ? euros(l.protection) : 'À choisir') + '</dd><dt>Total</dt><dd>' + (p.prix != null && l ? euros(Math.round((p.prix + l.frais + l.protection) * 100) / 100) : '[Total] €') + '</dd></dl>'
+      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (l ? euros(fraisDe(l, p)) : 'À choisir') + '</dd><dt>Protection colis</dt><dd>' + (l ? euros(l.protection) : 'À choisir') + '</dd><dt>Total</dt><dd>' + (p.prix != null && l ? euros(Math.round((p.prix + fraisDe(l, p) + l.protection) * 100) / 100) : '[Total] €') + '</dd></dl>'
       + (l ? '<p class="autres">La protection colis te rembourse jusqu\u2019à ' + l.couverture + ' € si ton colis est perdu ou abîmé.</p>' : '');
   }
   function commande() {
@@ -703,7 +705,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     var numero = 'RSI-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     f.numero.value = numero;
     var l = livraisonChoisie();
-    f.prix.value = euros(p.prix) + ' + ' + euros(l.frais) + ' de livraison + ' + euros(l.protection) + ' de protection colis = ' + euros(Math.round(((p.prix || 0) + l.frais + l.protection) * 100) / 100);
+    f.prix.value = euros(p.prix) + ' + ' + euros(fraisDe(l, p)) + ' de livraison + ' + euros(l.protection) + ' de protection colis = ' + euros(Math.round(((p.prix || 0) + fraisDe(l, p) + l.protection) * 100) / 100);
     f.protection.value = 'Option assurance du transporteur, ' + euros(l.protection) + ', indemnisation jusqu\u2019à ' + l.couverture + ' €';
     if (!(l && l.relais)) f.point_relais.value = '';
     var donnees = new FormData(f);
