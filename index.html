@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>réussir.son.ifsi – Révisions pour étudiants infirmiers</title>
-<meta name="description" content="Cours de révision pour étudiants infirmiers rangés par semestre, bloc et unité du référentiel 2026, flashcards et livre IFSI. Aperçu gratuit, un cours offert par bloc, PDF envoyé par mail.">
+<meta name="description" content="Cours de révision pour étudiants infirmiers rangés par semestre, bloc et unité du référentiel 2026, flashcards et livres sur les études d'infirmière. Aperçu gratuit, un cours offert par bloc, PDF envoyé par mail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..650,100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   </section>
   <div class="conteneur portes">
     <a class="porte" href="#formations"><h2>Formations</h2><p>Tous les cours du semestre 1 au semestre 6, rangés par bloc et par unité.</p><span>Choisir mon semestre</span></a>
-    <a class="porte" href="#boutique"><h2>Boutique</h2><p>Les flashcards et mon livre IFSI, pour réviser partout.</p><span>Voir la boutique</span></a>
+    <a class="porte" href="#boutique"><h2>Boutique</h2><p>Des flashcards et des livres sur les études d'infirmière, que je sélectionne et revends.</p><span>Voir la boutique</span></a>
     <a class="porte" href="#offres"><h2>Offres</h2><p>Un cours offert dans chaque bloc et un aperçu gratuit de chaque cours.</p><span>Voir les offres</span></a>
   </div>
 </div>
@@ -269,7 +269,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   <section class="tete-page">
     <div class="conteneur">
       <h1>La boutique</h1>
-      <p>Les flashcards et mon livre IFSI. Paie par carte, PayPal ou Revolut, achète sur Vinted, ou écris-moi avec l'objet « Achat boutique ».</p>
+      <p>Des flashcards et des livres sur les études d'infirmière, que je sélectionne et revends. Paie par carte, PayPal ou Revolut, achète sur Vinted, ou écris-moi avec l'objet « Achat boutique ».</p>
     </div>
   </section>
   <section class="bloc-page">
@@ -401,7 +401,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   // carte : lien de paiement par carte du produit ; vinted : lien de l'annonce (sinon ton profil)
   var BOUTIQUE = [
     { rayon: 'Flashcards', titre: '[Nom de tes flashcards]', sous: '[Ce qu’elles contiennent]', prix: null, fond: '#EBC8C0', texte: '#3B2620', carte: '', vinted: '' },
-    { rayon: 'Livre IFSI', titre: '[Titre de ton livre]', sous: '[Quelques mots sur ton livre]', prix: null, fond: '#3B2620', texte: '#F6EEE4', carte: '', vinted: '' }
+    { rayon: 'Livres sur les études d\u2019infirmière', titre: '[Titre du livre]', sous: '[Auteur, édition et état du livre]', prix: null, fond: '#3B2620', texte: '#F6EEE4', carte: '', vinted: '' }
   ];
 
   // ===== LES FORMATIONS =====
@@ -495,7 +495,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   var etagere = document.getElementById('etagere');
   etagere.innerHTML = BLOCS.map(function (b) {
     return '<button class="tranche" data-tranche="' + b.id + '" style="height:' + b.hauteur + 'px;background:' + b.fond + ';color:' + b.texte + '" aria-label="Bloc ' + b.id + ' : ' + e(b.nom) + '"><span class="nom">' + e(b.nom) + '</span><span class="lettre">' + b.id + '</span></button>';
-  }).join('') + '<a class="livre-penche" href="#boutique" aria-label="Mon livre IFSI dans la boutique"><span>Le livre</span></a>';
+  }).join('') + '<a class="livre-penche" href="#boutique" aria-label="Les livres sur les études d\u2019infirmière, dans la boutique"><span>Livres</span></a>';
   if (window.matchMedia('(max-width:900px)').matches) {
     etagere.querySelectorAll('.tranche').forEach(function (t) { t.style.height = Math.round(parseInt(t.style.height, 10) * 0.72) + 'px'; });
   }
@@ -614,7 +614,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
       + ligne(I.paypal, 'PayPal', 'Indique le titre du cours dans ton paiement, je t’envoie ton PDF par mail.', bouton(LIENS.paypal, 'Ouvrir PayPal'))
       + ligne(I.revolut, 'Revolut', 'Indique le titre du cours dans ton paiement, je t’envoie ton PDF par mail.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
       + '</div>'
-      + '<div class="moyen-liste"><h2>Pour la boutique</h2><p>Les flashcards et le livre IFSI.</p>'
+      + '<div class="moyen-liste"><h2>Pour la boutique</h2><p>Les flashcards et les livres sur les études d\u2019infirmière.</p>'
       + ligne(I.carte, 'Carte bancaire', 'Directement sur la page de paiement sécurisée, depuis le bouton « Acheter » de chaque article.', '')
       + ligne(I.paypal, 'PayPal', 'Indique le nom de l’article dans ton paiement.', bouton(LIENS.paypal, 'Ouvrir PayPal'))
       + ligne(I.revolut, 'Revolut', 'Indique le nom de l’article dans ton paiement.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
