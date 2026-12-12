@@ -471,7 +471,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   // ===== TES LIENS (à compléter) =====
   var LIENS = {
     mail: 'shrzd.lamloum@icloud.com',
-    paypal: '',      // ton lien PayPal, par exemple 'https://paypal.me/tonpseudo'
+    paypal: 'https://www.paypal.me/Lamloumloubna',
     revolut: '',     // ton lien Revolut, par exemple 'https://revolut.me/tonpseudo'
     vinted: '',      // le lien de ton profil Vinted
     tiktok: 'https://www.tiktok.com/@réussir.son.ifsi3'
@@ -556,6 +556,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   function mailAchat(objet, corps) {
     return LIENS.mail ? 'mailto:' + LIENS.mail + '?subject=' + encodeURIComponent(objet) + '&body=' + encodeURIComponent(corps) : '';
   }
+  function paypalMontant(montant) {
+    return LIENS.paypal && montant != null ? LIENS.paypal.replace(/\/$/, '') + '/' + (Math.round(montant * 100) / 100).toFixed(2) + 'EUR' : LIENS.paypal;
+  }
   function choixPaiement(liens, note) {
     return '<details class="payer"><summary class="bouton plein">Acheter</summary><div class="choix">' + liens.join('') + (note ? '<small>' + note + '</small>' : '') + '</div></details>';
   }
@@ -575,7 +578,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     } else {
       h += '<div class="ligne-boutons">' + choixPaiement([
         bouton(c.carte, 'Payer par carte', 'plein'),
-        bouton(LIENS.paypal, 'Payer avec PayPal'),
+        bouton(paypalMontant(c.prix), 'Payer avec PayPal'),
         bouton(LIENS.revolut, 'Payer avec Revolut')
       ], 'Par PayPal ou Revolut, indique le titre du cours dans ton paiement : je t’envoie ton PDF par mail.') + bouton(c.apercu, 'Aperçu') + '</div>';
     }
@@ -674,7 +677,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   document.getElementById('boutique-contenu').addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-article]'); if (a) choixArticle = +a.dataset.article;
   });
-  function lienPaiement(moyen, p) { return moyen === 'Carte bancaire' ? p.carte : moyen === 'PayPal' ? LIENS.paypal : LIENS.revolut; }
+  function lienPaiement(moyen, p, total) { return moyen === 'Carte bancaire' ? p.carte : moyen === 'PayPal' ? paypalMontant(total) : LIENS.revolut; }
   function livraisonChoisie() {
     var r = document.querySelector('#form-commande input[name=livraison]:checked');
     return r ? LIVRAISONS.filter(function (l) { return l.nom === r.value; })[0] : null;
@@ -715,7 +718,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(donnees).toString() })
       .then(function (r) {
         if (!r.ok) throw new Error();
-        var moyen = f.paiement.value, lien = lienPaiement(moyen, p);
+        var moyen = f.paiement.value, lien = lienPaiement(moyen, p, p.prix != null ? p.prix + fraisDe(l, p) + l.protection : null);
         document.getElementById('zone-commande').hidden = true;
         var ok = document.getElementById('commande-ok');
         ok.innerHTML = '<h2>Merci ' + e(f.prenom.value) + ', ta commande est enregistrée</h2>'
