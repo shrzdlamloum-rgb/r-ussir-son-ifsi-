@@ -359,13 +359,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   <section class="bloc-page">
     <div class="conteneur">
       <div class="commande" id="zone-commande">
-        <form class="formulaire" id="form-commande" name="commande" method="POST" data-netlify="true" netlify-honeypot="piege">
-          <input type="hidden" name="form-name" value="commande">
+        <form class="formulaire" id="form-commande" action="https://formsubmit.co/shrzd.lamloum@icloud.com" method="POST">
+          <input type="hidden" name="_subject" id="cmd-sujet" value="Nouvelle commande sur ton site">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" id="cmd-suite">
+          <input type="hidden" name="_autoresponse" id="cmd-reponse">
           <input type="hidden" name="numero" id="cmd-numero">
           <input type="hidden" name="prix" id="cmd-prix">
           <input type="hidden" name="protection">
-          <p class="cache"><label>Ne pas remplir <input name="piege"></label></p>
-          <label>Article<select name="article" id="cmd-article" required></select></label>
+          <p class="cache"><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+          <input type="hidden" name="article" id="cmd-titre">
+          <label>Article<select id="cmd-article" required></select></label>
           <div class="deux">
             <label>Prénom<input type="text" name="prenom" required autocomplete="given-name"></label>
             <label>Nom<input type="text" name="nom" required autocomplete="family-name"></label>
@@ -441,10 +445,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
         <details class="q"><summary>Les cours suivent-ils mon programme ?</summary><p>Ils suivent le nouveau référentiel infirmier de 2026. Si tu es sur l'ancien programme de 2009, chaque unité t'indique à quelles anciennes unités elle correspond.</p></details>
         <details class="q"><summary>Je peux partager mon cours ?</summary><p>Non. Chaque cours est réservé à ton usage personnel : mon nom @réussir.son.ifsi3 figure sur toutes les pages, et la revente comme la diffusion sont interdites.</p></details>
       </div>
-      <form class="formulaire" name="contact" method="POST" data-netlify="true" netlify-honeypot="piege">
+      <form class="formulaire" id="form-contact" action="https://formsubmit.co/shrzd.lamloum@icloud.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouveau message sur ton site">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="contact-suite">
         <h2>M'écrire</h2>
-        <input type="hidden" name="form-name" value="contact">
-        <p class="cache"><label>Ne pas remplir <input name="piege"></label></p>
+        <p class="cache"><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
         <label>Ton prénom<input type="text" name="prenom" required autocomplete="given-name"></label>
         <label>Ton adresse mail<input type="email" name="email" required autocomplete="email"></label>
         <label>Sujet
@@ -722,32 +728,40 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   document.getElementById('cmd-article').addEventListener('change', recap);
   document.getElementById('cmd-livraisons').addEventListener('change', recap);
   document.getElementById('form-commande').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var f = ev.target, p = BOUTIQUE[+f.article.value], d = new Date();
+    var f = ev.target, p = BOUTIQUE[+document.getElementById('cmd-article').value], d = new Date(), l = livraisonChoisie();
     var numero = 'RSI-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var total = totalDe(l, p), totalTexte = total != null ? euros(total) : '[Total] €';
     f.numero.value = numero;
-    var l = livraisonChoisie();
-    f.prix.value = euros(p.prix) + ' + ' + euros(fraisDe(l, p)) + ' de frais de port + ' + euros(l.protection) + ' de protection colis = ' + (totalDe(l, p) != null ? euros(totalDe(l, p)) : '[Total] €');
-    f.protection.value = 'Option assurance du transporteur, ' + euros(l.protection) + ', indemnisation jusqu\u2019à ' + l.couverture + ' €';
-    var donnees = new FormData(f);
-    donnees.set('article', p.titre);
-    var bt = document.getElementById('cmd-valider'), err = document.getElementById('cmd-erreur');
-    bt.disabled = true; bt.textContent = 'Envoi en cours…'; err.hidden = true;
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(donnees).toString() })
-      .then(function (r) {
-        if (!r.ok) throw new Error();
-        var moyen = f.paiement.value, total = totalDe(l, p), lien = lienPaiement(moyen, total);
-        document.getElementById('zone-commande').hidden = true;
-        var ok = document.getElementById('commande-ok');
-        ok.innerHTML = '<h2>Merci ' + e(f.prenom.value) + ', ta commande est enregistrée</h2>'
-          + '<p>Commande n° <b>' + numero + '</b> : ' + e(p.titre) + ', livré par ' + e(f.livraison.value) + ', avec protection colis. Total : ' + e(f.prix.value.split('= ').pop()) + '. Un mail de confirmation part à ' + e(f.email.value) + '.</p>'
-          + '<p>Il reste à payer <b>' + (total != null ? euros(total) : 'le total') + '</b> par ' + e(moyen) + '. ' + (moyen === 'PayPal' ? 'Le montant est déjà rempli. ' : 'Sur la page Revolut, tape ce montant exact' + (moyen === 'Carte bancaire' ? ' puis choisis de payer par carte' : '') + '. ') + 'Indique ton numéro de commande dans le message du paiement. J\u2019envoie ton colis dès réception du paiement, et tu recevras le suivi par mail.</p>'
-          + '<div class="ligne-boutons">' + bouton(lien, 'Payer maintenant', 'plein') + '<a class="bouton vide" href="#boutique">Retour à la boutique</a></div>';
-        ok.hidden = false; f.reset(); window.scrollTo(0, 0);
-      })
-      .catch(function () { err.textContent = 'La commande n’a pas pu être envoyée. Vérifie ta connexion et réessaie, ou écris-moi depuis l’onglet Contact.'; err.hidden = false; })
-      .finally(function () { bt.disabled = false; bt.textContent = 'Valider ma commande'; });
+    document.getElementById('cmd-titre').value = p.titre;
+    f.prix.value = euros(p.prix) + ' + ' + euros(fraisDe(l, p)) + ' de frais de port + ' + euros(l.protection) + ' de protection colis = ' + totalTexte;
+    f.protection.value = 'Option assurance du transporteur, ' + euros(l.protection) + ', remboursement jusqu’à ' + l.couverture + ' €';
+    document.getElementById('cmd-sujet').value = 'Nouvelle commande ' + numero + ' : ' + p.titre + ' (' + totalTexte + ')';
+    document.getElementById('cmd-reponse').value = 'Merci ' + f.prenom.value + ' ! Ta commande ' + numero + ' (' + p.titre + ') est bien enregistrée. Total à payer : ' + totalTexte + ', par ' + f.paiement.value + '. Indique ton numéro de commande ' + numero + ' dans le message de ton paiement. Je prépare ton colis dès réception du paiement, puis ' + l.nom.split(',')[0] + ' t’enverra le suivi par mail jusqu’à la livraison. Récapitulatif de ta commande ci-dessous. réussir.son.ifsi';
+    var suite = location.origin + location.pathname + '?merci=' + encodeURIComponent(numero) + '&prenom=' + encodeURIComponent(f.prenom.value) + '&moyen=' + encodeURIComponent(f.paiement.value) + '&total=' + (total != null ? total : '') + '&article=' + encodeURIComponent(p.titre) + '&livraison=' + encodeURIComponent(f.livraison.value) + '#commande';
+    document.getElementById('cmd-suite').value = suite;
+    document.getElementById('cmd-valider').textContent = 'Envoi en cours…';
   });
+  // Retour après l'envoi de la commande : récapitulatif et bouton de paiement
+  function commandeEnvoyee() {
+    var q = new URLSearchParams(location.search);
+    if (!q.get('merci')) return false;
+    var moyen = q.get('moyen'), total = q.get('total') ? +q.get('total') : null, lien = lienPaiement(moyen, total);
+    document.getElementById('zone-commande').hidden = true;
+    var ok = document.getElementById('commande-ok');
+    ok.innerHTML = '<h2>Merci ' + e(q.get('prenom') || '') + ', ta commande est enregistrée</h2>'
+      + '<p>Commande n° <b>' + e(q.get('merci')) + '</b> : ' + e(q.get('article') || '') + ', livré par ' + e(q.get('livraison') || '') + ', avec protection colis. Un mail de confirmation t’a été envoyé.</p>'
+      + '<p>Il reste à payer <b>' + (total != null ? euros(total) : 'le total') + '</b> par ' + e(moyen) + '. ' + (moyen === 'PayPal' ? 'Le montant est déjà rempli. ' : 'Sur la page Revolut, tape ce montant exact' + (moyen === 'Carte bancaire' ? ' puis choisis de payer par carte' : '') + '. ') + 'Indique ton numéro de commande dans le message du paiement. J’envoie ton colis dès réception du paiement, et tu recevras le suivi par mail.</p>'
+      + '<div class="ligne-boutons">' + bouton(lien, 'Payer maintenant', 'plein') + '<a class="bouton vide" href="' + location.pathname + '#boutique">Retour à la boutique</a></div>';
+    ok.hidden = false;
+    return true;
+  }
+  document.getElementById('form-contact').addEventListener('submit', function () {
+    document.getElementById('contact-suite').value = location.origin + location.pathname + '?message=envoye#contact';
+  });
+  if (new URLSearchParams(location.search).get('message')) {
+    var fc = document.getElementById('form-contact');
+    fc.insertAdjacentHTML('afterbegin', '<p class="autres" style="margin:0;font-weight:600;color:#3B2620">Merci, ton message est bien envoyé. Je te réponds au plus vite.</p>');
+  }
 
   // ===== OFFRES =====
   function offres() {
@@ -813,7 +827,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
       if (a.getAttribute('href') === '#' + (nom === 'commande' ? 'boutique' : nom)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (nom === 'formations') formations();
-    if (nom === 'commande') commande();
+    if (nom === 'commande' && !commandeEnvoyee()) commande();
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', afficher);

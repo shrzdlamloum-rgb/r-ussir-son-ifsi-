@@ -1,8 +1,0 @@
-{
-  "name": "reussir-son-ifsi",
-  "private": true,
-  "description": "Site réussir.son.ifsi",
-  "dependencies": {
-    "nodemailer": "^6.9.16"
-  }
-}
