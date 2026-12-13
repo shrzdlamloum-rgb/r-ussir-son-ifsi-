@@ -186,7 +186,11 @@ form.formulaire{background:var(--creme);border-radius:24px;padding:32px;display:
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 legend{font-weight:600;font-size:14px;margin-bottom:6px}
 .formulaire label{min-width:0}
-.radio .frais{margin-left:auto;font-weight:700}
+.radio .frais{margin-left:auto;font-weight:700;text-align:right}
+.totaux{display:flex;flex-direction:column;gap:6px;background:var(--creme);border-radius:14px;padding:12px 14px;font-size:14px}
+.totaux div{display:flex;justify-content:space-between;gap:12px}
+.totaux b{font-family:var(--serif);font-variation-settings:'SOFT' 100;font-size:17px;white-space:nowrap}
+.totaux small{color:var(--doux);font-size:12px;line-height:1.4}
 .formulaire input,.formulaire select,.formulaire textarea{width:100%}
 .formulaire label.radio{flex-direction:row;align-items:center;gap:12px;background:var(--blanc);border:1px solid var(--sable);border-radius:12px;padding:12px 14px;font-weight:500;font-size:15px;cursor:pointer}
 .formulaire label.radio input{accent-color:var(--chocolat);width:18px;height:18px;min-height:0;padding:0;margin:0;flex:0 0 auto}
@@ -289,7 +293,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   <section class="tete-page">
     <div class="conteneur">
       <h1>La boutique</h1>
-      <p>Des flashcards et des livres sur les études d'infirmière, que je sélectionne et revends. Paie par carte, PayPal ou Revolut, achète sur Vinted, ou écris-moi avec l'objet « Achat boutique ».</p>
+      <p>Des flashcards et des livres sur les études d'infirmière, que je sélectionne et revends. Le prix total, avec la livraison et la protection colis, s'affiche sur chaque article. Paie par carte, PayPal ou Revolut, achète sur Vinted, ou écris-moi avec l'objet « Achat boutique ».</p>
     </div>
   </section>
   <section class="bloc-page">
@@ -380,15 +384,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
             <legend>Je suis livré(e) par</legend>
             <label class="radio"><input type="radio" name="livraison" value="Mondial Relay, en point relais" required> Mondial Relay, en point relais <span class="frais" data-frais="0"></span></label>
             <label class="radio"><input type="radio" name="livraison" value="Chronopost, en point relais"> Chronopost, en point relais <span class="frais" data-frais="1"></span></label>
-            <label class="radio"><input type="radio" name="livraison" value="Colissimo, à domicile"> Colissimo, à domicile <span class="frais" data-frais="2"></span></label>
+            <label class="radio"><input type="radio" name="livraison" value="Colissimo, en point de retrait"> Colissimo, en point de retrait <span class="frais" data-frais="2"></span></label>
           </fieldset>
           <div id="zone-relais" hidden>
-            <label>Mon point relais (nom et adresse)<input type="text" name="point_relais" id="cmd-relais" placeholder="Exemple : Tabac de la Gare, 3 avenue de la Gare, 38300 Bourgoin-Jallieu"></label>
+            <label>Mon point relais ou de retrait (nom et adresse)<input type="text" name="point_relais" id="cmd-relais" placeholder="Exemple : Tabac de la Gare, 3 avenue de la Gare, 38300 Bourgoin-Jallieu"></label>
             <p class="autres" id="aide-relais"></p>
           </div>
           <fieldset>
             <legend>Je paie par</legend>
-            <label class="radio"><input type="radio" name="paiement" value="Carte bancaire" required> Carte bancaire</label>
+            <label class="radio"><input type="radio" name="paiement" value="Carte bancaire" required> Carte bancaire (paiement sécurisé par Revolut)</label>
             <label class="radio"><input type="radio" name="paiement" value="PayPal"> PayPal</label>
             <label class="radio"><input type="radio" name="paiement" value="Revolut"> Revolut</label>
           </fieldset>
@@ -431,8 +435,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
       <div>
         <div class="reseaux" id="reseaux"></div>
         <h2 class="titre-section" style="margin-top:0">Tes questions</h2>
-        <details class="q"><summary>Comment je reçois mon cours ?</summary><p>En PDF par mail. Par carte, l'envoi est automatique après ton paiement. Par PayPal ou Revolut, envoie-moi un mail avec le titre du cours et je t'envoie ton PDF.</p></details>
-        <details class="q"><summary>Comment je reçois un livre ou des flashcards ?</summary><p>Clique sur « Commander » dans la boutique, choisis Mondial Relay, Chronopost ou Colissimo, et remplis ton adresse : tu reçois tout de suite un mail de confirmation. J'envoie ton colis dès réception du paiement, et le transporteur te prévient par mail à chaque étape du trajet.</p></details>
+        <details class="q"><summary>Comment je reçois mon cours ?</summary><p>En PDF par mail. Paie par carte ou par Revolut en indiquant le titre du cours dans le message, et je t'envoie ton PDF dès réception du paiement.</p></details>
+        <details class="q"><summary>Comment je reçois un livre ou des flashcards ?</summary><p>Clique sur « Commander » dans la boutique, choisis Mondial Relay, Chronopost ou Colissimo, et remplis tes coordonnées : tu reçois tout de suite un mail de confirmation. J'envoie ton colis dès réception du paiement, et le transporteur te prévient par mail à chaque étape du trajet.</p></details>
         <details class="q"><summary>Je peux voir le contenu avant d'acheter ?</summary><p>Oui : chaque cours a un aperçu gratuit avec ses premières pages, et un cours par bloc est offert en entier.</p></details>
         <details class="q"><summary>Les cours suivent-ils mon programme ?</summary><p>Ils suivent le nouveau référentiel infirmier de 2026. Si tu es sur l'ancien programme de 2009, chaque unité t'indique à quelles anciennes unités elle correspond.</p></details>
         <details class="q"><summary>Je peux partager mon cours ?</summary><p>Non. Chaque cours est réservé à ton usage personnel : mon nom @réussir.son.ifsi3 figure sur toutes les pages, et la revente comme la diffusion sont interdites.</p></details>
@@ -472,27 +476,35 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   var LIENS = {
     mail: 'shrzd.lamloum@icloud.com',
     paypal: 'https://www.paypal.me/Lamloumloubna',
-    revolut: '',     // ton lien Revolut, par exemple 'https://revolut.me/tonpseudo'
+    revolut: 'https://revolut.me/l_lamloum',
     vinted: '',      // le lien de ton profil Vinted
     tiktok: 'https://www.tiktok.com/@réussir.son.ifsi3'
   };
 
-  // Modes de livraison : frais de port en euros (null = pas encore défini)
-  // Tarifs publics 2026 des transporteurs, selon le poids de l'article :
-  //   leger = jusqu'à 500 g (flashcards), normal = jusqu'à 1 kg (livre).
-  // protection = option d'assurance du transporteur, ajoutée à chaque commande ; couverture = indemnisation maximale.
+  // ===== FRAIS DE PORT =====
+  // Grille de prix par poids du colis (en grammes), fournie par la vendeuse.
+  var PALIERS = [250, 500, 750, 1000, 2000, 3000, 4000, 5000, 7000, 10000, 15000, 20000, 25000];
+  // protection = option d'assurance du transporteur, ajoutée à chaque commande ; couverture = remboursement maximal.
   var LIVRAISONS = [
-    { nom: 'Mondial Relay, en point relais', frais: { leger: 4.15, normal: 5.99 }, protection: 2, couverture: 50, relais: true, recherche: 'https://www.mondialrelay.fr' },
-    { nom: 'Chronopost, en point relais', frais: { leger: 4.5, normal: 4.5 }, protection: 6.1, couverture: 500, relais: true, recherche: 'https://www.chronopost.fr' },
-    { nom: 'Colissimo, à domicile', frais: { leger: 7.59, normal: 9.59 }, protection: 3.3, couverture: 50, relais: false }
+    { nom: 'Mondial Relay, en point relais', tarifs: [4.15, 4.15, 5.99, 5.99, 7.99, 7.99, 9.99, 15.99, 15.99, 15.99, 25.99, 25.99, 25.99], protection: 2, couverture: 50, recherche: 'https://www.mondialrelay.fr' },
+    { nom: 'Chronopost, en point relais', tarifs: [4.5, 4.5, 4.5, 4.5, 6.5, 6.5, 10.5, 10.5, 10.5, 10.5, 17.5, 17.5, null], protection: 6.1, couverture: 500, recherche: 'https://www.chronopost.fr' },
+    { nom: 'Colissimo, en point de retrait', tarifs: [4.79, 6.89, 8.59, 8.89, 10.49, 16.69, 16.69, 16.69, null, null, null, null, null], protection: 3.3, couverture: 50, recherche: 'https://www.laposte.fr' }
   ];
-  function fraisDe(l, p) { return l.frais[(p && p.poids) || 'normal']; }
+  function arrondi(x) { return Math.round(x * 100) / 100; }
+  // Frais de port d'un article selon le poids de son colis (null si le transporteur ne le prend pas)
+  function fraisDe(l, p) {
+    var g = (p && p.poids) || 1000, i = PALIERS.findIndex(function (x) { return g <= x; });
+    return i < 0 ? null : l.tarifs[i];
+  }
+  // Total payé par l'acheteur : article + frais de port + protection colis
+  function totalDe(l, p) { var f = fraisDe(l, p); return f == null || p.prix == null ? null : arrondi(p.prix + f + l.protection); }
 
   // ===== LA BOUTIQUE =====
-  // carte : lien de paiement par carte du produit ; vinted : lien de l'annonce (sinon ton profil)
+  // poids : poids du colis en grammes (article + carton + petits cadeaux), toujours un peu au-dessus du poids réel
+  // vinted : lien de l'annonce (sinon ton profil)
   var BOUTIQUE = [
-    { rayon: 'Flashcards', titre: '[Nom de tes flashcards]', sous: '[Ce qu’elles contiennent]', prix: null, poids: 'leger', fond: '#EBC8C0', texte: '#3B2620', carte: '', vinted: '' },
-    { rayon: 'Livres sur les études d\u2019infirmière', titre: '[Titre du livre]', sous: '[Auteur, édition et état du livre]', prix: null, poids: 'normal', fond: '#3B2620', texte: '#F6EEE4', carte: '', vinted: '' }
+    { rayon: 'Flashcards', titre: '[Nom de tes flashcards]', sous: '[Ce qu’elles contiennent]', prix: null, poids: 400, fond: '#EBC8C0', texte: '#3B2620', vinted: '' },
+    { rayon: 'Livres sur les études d\u2019infirmière', titre: '[Titre du livre]', sous: '[Auteur, édition et état du livre]', prix: null, poids: 900, fond: '#3B2620', texte: '#F6EEE4', vinted: '' }
   ];
 
   // ===== LES FORMATIONS =====
@@ -577,10 +589,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
       h += bouton(c.lien, 'Recevoir gratuitement', 'rose');
     } else {
       h += '<div class="ligne-boutons">' + choixPaiement([
-        bouton(c.carte, 'Payer par carte', 'plein'),
-        bouton(paypalMontant(c.prix), 'Payer avec PayPal'),
+        bouton(LIENS.revolut, 'Payer par carte bancaire', 'plein'),
         bouton(LIENS.revolut, 'Payer avec Revolut')
-      ], 'Par PayPal ou Revolut, indique le titre du cours dans ton paiement : je t’envoie ton PDF par mail.') + bouton(c.apercu, 'Aperçu') + '</div>';
+      ], 'Sur la page Revolut, tape le montant exact (' + euros(c.prix) + ') et le titre du cours dans le message. Je t\u2019envoie ton PDF par mail dès réception du paiement.') + bouton(c.apercu, 'Aperçu') + '</div>';
     }
     return h + '</article>';
   }
@@ -663,8 +674,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     document.getElementById('boutique-contenu').innerHTML = rayons.map(function (r) {
       return '<h2 class="titre-section">' + e(r) + '</h2><div class="rangee">' + BOUTIQUE.filter(function (p) { return p.rayon === r; }).map(function (p) {
         return '<article class="produit"><div class="couverture" style="background:' + p.fond + ';color:' + p.texte + '"><span class="petit">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="petit">@réussir.son.ifsi3</span></div>'
-          + '<div><h3>' + e(p.titre) + '</h3><div class="sous">' + e(p.sous) + '</div></div><span class="prix">' + euros(p.prix) + '</span>'
-          + '<a class="bouton plein" href="#commande" data-article="' + BOUTIQUE.indexOf(p) + '">Commander</a>'
+          + '<div><h3>' + e(p.titre) + '</h3><div class="sous">' + e(p.sous) + '</div></div>'
+          + '<div class="totaux"><div><span>Article</span><b>' + euros(p.prix) + '</b></div>'
+          + LIVRAISONS.map(function (l) { var t = totalDe(l, p), f = fraisDe(l, p); return f == null ? '' : '<div><span>Total livré avec ' + l.nom.split(',')[0] + '</span><b>' + (t != null ? euros(t) : '[Total] €') + '</b></div>'; }).join('')
+          + '<small>Le total comprend l\u2019article, les frais de port et la protection colis.</small></div>'
+          + '<a class="bouton plein" href="#commande" data-article="' + BOUTIQUE.indexOf(p) + '">Acheter</a>'
           + '<p class="autres">Ou bien ' + ((p.vinted || LIENS.vinted) ? '<a href="' + e(p.vinted || LIENS.vinted) + '" target="_blank" rel="noopener">achète-le sur Vinted</a>' : 'sur Vinted (bientôt)')
           + (LIENS.mail ? ', ou <a href="' + e(mailAchat('Achat boutique', 'Bonjour, je souhaite acheter : ' + p.titre + '.')) + '">écris-moi « Achat boutique »</a>' : '') + '.</p>'
           + '</article>';
@@ -677,20 +691,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   document.getElementById('boutique-contenu').addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-article]'); if (a) choixArticle = +a.dataset.article;
   });
-  function lienPaiement(moyen, p, total) { return moyen === 'Carte bancaire' ? p.carte : moyen === 'PayPal' ? paypalMontant(total) : LIENS.revolut; }
+  function lienPaiement(moyen, total) { return moyen === 'PayPal' ? paypalMontant(total) : LIENS.revolut; }
   function livraisonChoisie() {
     var r = document.querySelector('#form-commande input[name=livraison]:checked');
     return r ? LIVRAISONS.filter(function (l) { return l.nom === r.value; })[0] : null;
   }
   function recap() {
     var p = BOUTIQUE[+document.getElementById('cmd-article').value] || BOUTIQUE[0];
-    var l = livraisonChoisie(), LIVRAISON = l ? l.frais : null;
-    document.querySelectorAll('.frais').forEach(function (s) { var x = LIVRAISONS[+s.dataset.frais]; s.textContent = euros(Math.round((fraisDe(x, p) + x.protection) * 100) / 100); });
+    var l = livraisonChoisie();
+    document.querySelectorAll('#cmd-livraisons input').forEach(function (r, i) {
+      var x = LIVRAISONS[i], f = fraisDe(x, p), t = totalDe(x, p), s = r.parentNode.querySelector('.frais');
+      r.disabled = f == null; if (f == null && r.checked) r.checked = false;
+      s.textContent = f == null ? 'Pas disponible pour ce poids' : 'Total ' + (t != null ? euros(t) : '[Total] €');
+    });
+    l = livraisonChoisie();
     var zone = document.getElementById('zone-relais'), champ = document.getElementById('cmd-relais');
-    zone.hidden = !(l && l.relais); champ.required = !!(l && l.relais);
-    if (l && l.relais) document.getElementById('aide-relais').innerHTML = 'Trouve le point relais le plus proche de chez toi sur <a href="' + l.recherche + '" target="_blank" rel="noopener">le site de ' + l.nom.split(',')[0] + '</a>, puis recopie son nom et son adresse ici.';
+    zone.hidden = !l; champ.required = !!l;
+    if (l) document.getElementById('aide-relais').innerHTML = 'Trouve le point le plus proche de chez toi sur <a href="' + l.recherche + '" target="_blank" rel="noopener">le site de ' + l.nom.split(',')[0] + '</a>, puis recopie son nom et son adresse ici.';
     document.getElementById('cmd-recap').innerHTML = '<div class="couverture" style="background:' + p.fond + ';color:' + p.texte + '"><span class="petit">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="petit">@réussir.son.ifsi3</span></div>'
-      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Livraison</dt><dd>' + (l ? euros(fraisDe(l, p)) : 'À choisir') + '</dd><dt>Protection colis</dt><dd>' + (l ? euros(l.protection) : 'À choisir') + '</dd><dt>Total</dt><dd>' + (p.prix != null && l ? euros(Math.round((p.prix + fraisDe(l, p) + l.protection) * 100) / 100) : '[Total] €') + '</dd></dl>'
+      + '<dl><dt>Article</dt><dd>' + euros(p.prix) + '</dd><dt>Frais de port</dt><dd>' + (l ? euros(fraisDe(l, p)) : 'Choisis ton transporteur') + '</dd><dt>Protection colis</dt><dd>' + (l ? euros(l.protection) : '–') + '</dd><dt>Total à payer</dt><dd>' + (l ? (totalDe(l, p) != null ? euros(totalDe(l, p)) : '[Total] €') : '–') + '</dd></dl>'
       + (l ? '<p class="autres">La protection colis te rembourse jusqu\u2019à ' + l.couverture + ' € si ton colis est perdu ou abîmé.</p>' : '');
   }
   function commande() {
@@ -708,9 +727,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     var numero = 'RSI-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     f.numero.value = numero;
     var l = livraisonChoisie();
-    f.prix.value = euros(p.prix) + ' + ' + euros(fraisDe(l, p)) + ' de livraison + ' + euros(l.protection) + ' de protection colis = ' + euros(Math.round(((p.prix || 0) + fraisDe(l, p) + l.protection) * 100) / 100);
+    f.prix.value = euros(p.prix) + ' + ' + euros(fraisDe(l, p)) + ' de frais de port + ' + euros(l.protection) + ' de protection colis = ' + (totalDe(l, p) != null ? euros(totalDe(l, p)) : '[Total] €');
     f.protection.value = 'Option assurance du transporteur, ' + euros(l.protection) + ', indemnisation jusqu\u2019à ' + l.couverture + ' €';
-    if (!(l && l.relais)) f.point_relais.value = '';
     var donnees = new FormData(f);
     donnees.set('article', p.titre);
     var bt = document.getElementById('cmd-valider'), err = document.getElementById('cmd-erreur');
@@ -718,12 +736,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(donnees).toString() })
       .then(function (r) {
         if (!r.ok) throw new Error();
-        var moyen = f.paiement.value, lien = lienPaiement(moyen, p, p.prix != null ? p.prix + fraisDe(l, p) + l.protection : null);
+        var moyen = f.paiement.value, total = totalDe(l, p), lien = lienPaiement(moyen, total);
         document.getElementById('zone-commande').hidden = true;
         var ok = document.getElementById('commande-ok');
         ok.innerHTML = '<h2>Merci ' + e(f.prenom.value) + ', ta commande est enregistrée</h2>'
           + '<p>Commande n° <b>' + numero + '</b> : ' + e(p.titre) + ', livré par ' + e(f.livraison.value) + ', avec protection colis. Total : ' + e(f.prix.value.split('= ').pop()) + '. Un mail de confirmation part à ' + e(f.email.value) + '.</p>'
-          + '<p>Il reste à payer par ' + e(moyen) + '. ' + (moyen === 'Carte bancaire' ? '' : 'Indique ton numéro de commande dans le paiement. ') + 'J’envoie ton colis dès réception du paiement, et tu recevras le suivi par mail.</p>'
+          + '<p>Il reste à payer <b>' + (total != null ? euros(total) : 'le total') + '</b> par ' + e(moyen) + '. ' + (moyen === 'PayPal' ? 'Le montant est déjà rempli. ' : 'Sur la page Revolut, tape ce montant exact' + (moyen === 'Carte bancaire' ? ' puis choisis de payer par carte' : '') + '. ') + 'Indique ton numéro de commande dans le message du paiement. J\u2019envoie ton colis dès réception du paiement, et tu recevras le suivi par mail.</p>'
           + '<div class="ligne-boutons">' + bouton(lien, 'Payer maintenant', 'plein') + '<a class="bouton vide" href="#boutique">Retour à la boutique</a></div>';
         ok.hidden = false; f.reset(); window.scrollTo(0, 0);
       })
@@ -758,17 +776,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   function ligne(icone, titre, texte, action) { return '<div class="moyen">' + icone + '<div><b>' + titre + '</b><span>' + texte + '</span>' + (action ? '<div style="margin-top:10px">' + action + '</div>' : '') + '</div></div>'; }
   function paiement() {
     document.getElementById('moyens').innerHTML =
-      '<div class="moyen-liste"><h2>Pour les formations</h2><p>Les cours en PDF, envoyés par mail.</p>'
-      + ligne(I.carte, 'Carte bancaire', 'Directement sur la page de paiement sécurisée, depuis le bouton « Acheter » de chaque cours. Ton PDF part automatiquement.', '')
-      + ligne(I.paypal, 'PayPal', 'Indique le titre du cours dans ton paiement, je t’envoie ton PDF par mail.', bouton(LIENS.paypal, 'Ouvrir PayPal'))
-      + ligne(I.revolut, 'Revolut', 'Indique le titre du cours dans ton paiement, je t’envoie ton PDF par mail.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
+      '<div class="moyen-liste"><h2>Pour les formations</h2><p>Les cours en PDF, envoyés par mail après ton paiement.</p>'
+      + ligne(I.carte, 'Carte bancaire', 'Paiement sécurisé par Revolut, même sans compte Revolut. Tape le montant exact et le titre du cours dans le message.', bouton(LIENS.revolut, 'Payer par carte'))
+      + ligne(I.revolut, 'Revolut', 'Tape le montant exact et le titre du cours dans le message.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
       + '</div>'
-      + '<div class="moyen-liste"><h2>Pour la boutique</h2><p>Les flashcards et les livres sur les études d\u2019infirmière.</p>'
-      + ligne(I.carte, 'Carte bancaire', 'Clique sur « Commander », remplis ton adresse, puis paie sur la page de paiement sécurisée.', '')
-      + ligne(I.paypal, 'PayPal', 'Indique le nom de l’article dans ton paiement.', bouton(LIENS.paypal, 'Ouvrir PayPal'))
-      + ligne(I.revolut, 'Revolut', 'Indique le nom de l’article dans ton paiement.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
-      + ligne(I.vinted, 'Vinted', 'Retrouve mes articles sur mon profil Vinted.', bouton(LIENS.vinted, 'Voir mon Vinted'))
-      + ligne(I.mail, 'Par mail', 'Écris-moi avec l’objet « Achat boutique » en précisant l’article voulu.', bouton(mailAchat('Achat boutique', 'Bonjour, je souhaite acheter : '), 'Écrire « Achat boutique »'))
+      + '<div class="moyen-liste"><h2>Pour la boutique</h2><p>Les flashcards et les livres sur les études d\u2019infirmière. Clique d\u2019abord sur « Acheter » pour voir ton total avec la livraison et la protection colis.</p>'
+      + ligne(I.carte, 'Carte bancaire', 'Paiement sécurisé par Revolut, même sans compte Revolut.', '')
+      + ligne(I.paypal, 'PayPal', 'Le montant total est déjà rempli quand tu paies après ta commande.', '')
+      + ligne(I.revolut, 'Revolut', 'Tape le montant total et ton numéro de commande dans le message.', '')
+      + ligne(I.vinted, 'Vinted', 'Retrouve aussi mes articles sur mon profil Vinted.', bouton(LIENS.vinted, 'Voir mon Vinted'))
+      + ligne(I.mail, 'Par mail', 'Écris-moi avec l\u2019objet « Achat boutique » en précisant l\u2019article voulu.', bouton(mailAchat('Achat boutique', 'Bonjour, je souhaite acheter : '), 'Écrire « Achat boutique »'))
       + '</div>';
   }
 

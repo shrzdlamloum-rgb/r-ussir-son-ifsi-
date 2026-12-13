@@ -59,10 +59,10 @@ function confirmation(c) {
     <h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 12px">Merci ${echapper(c.prenom)}, ta commande est bien enregistrée</h1>
     <p style="margin:0 0 18px;line-height:1.6">Voici le récapitulatif de ta commande n° <b>${echapper(c.numero)}</b>.</p>
     <table style="width:100%;font-size:15px;border-top:1px solid ${SABLE};border-bottom:1px solid ${SABLE};margin-bottom:18px">
-      ${ligne('Article', c.article)}${ligne('Prix', c.prix)}${ligne('Paiement', c.paiement)}
+      ${ligne('Article', c.article)}${ligne('Total', c.prix)}${ligne('Paiement', c.paiement)}
       ${ligne('Livraison', c.livraison)}${c.protection ? ligne('Protection colis', 'incluse') : ''}${c.point_relais ? ligne('Point relais', c.point_relais) : ligne('Livraison à', `${c.adresse}, ${c.code_postal} ${c.ville}`)}
     </table>
-    <p style="margin:0 0 12px;line-height:1.6">Je prépare ton colis dès réception de ton paiement${c.paiement !== 'Carte bancaire' ? ` (pense à indiquer ton numéro de commande <b>${echapper(c.numero)}</b> dans ton paiement ${echapper(c.paiement)})` : ''}.</p>
+    <p style="margin:0 0 12px;line-height:1.6">Je prépare ton colis dès réception de ton paiement (pense à indiquer ton numéro de commande <b>${echapper(c.numero)}</b> dans le message de ton paiement ${echapper(c.paiement)}).</p>
     <p style="margin:0 0 12px;line-height:1.6">Dès que ton colis part, le transporteur t'envoie un mail avec son numéro de suivi, puis te prévient à chaque étape jusqu'à la livraison.</p>
     <p style="margin:0;line-height:1.6">Une question ? Réponds simplement à ce mail.</p>
   </div>
