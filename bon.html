@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bon de commande – réussir.son.ifsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..650&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chocolat:#3B2620; --noisette:#8A5A3B; --doux:#6B4E3F; --sable:#DCC7AB;
+  --creme:#F6EEE4; --trait:#CDB79C;
+  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--chocolat);font:15px/1.45 var(--sans)}
+.barre{max-width:210mm;margin:24px auto 12px;padding:0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.barre p{margin:0;color:var(--doux)}
+.barre button{font:600 15px var(--sans);background:var(--chocolat);color:var(--creme);border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
+.barre button:focus-visible{outline:3px solid var(--noisette);outline-offset:3px}
+.exemple{max-width:210mm;margin:0 auto 12px;padding:10px 16px;background:#EBC8C0;border-radius:10px;font-weight:600}
+.feuille{width:210mm;max-width:100%;min-height:297mm;margin:0 auto 40px;background:#fff;padding:16mm 15mm 12mm;box-shadow:0 1px 0 var(--trait)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--chocolat);padding-bottom:10px}
+.marque{font:600 15px var(--serif);color:var(--noisette)}
+h1{font:600 34px/1 var(--serif);margin:4px 0 0;letter-spacing:-.01em}
+.numero{text-align:right}
+.numero b{display:block;font:600 20px var(--serif)}
+.numero span{color:var(--doux);font-size:13px}
+.grille{display:grid;grid-template-columns:1fr 1.1fr;gap:12px;margin-top:14px}
+.bloc{border:1px solid var(--trait);border-radius:8px;padding:10px 12px}
+.bloc h2{font:600 13px var(--sans);color:var(--noisette);margin:0 0 6px}
+.bloc p{margin:0}
+.grand{font:600 19px/1.3 var(--serif)}
+.destinataire{border:2px solid var(--chocolat)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+dt{color:var(--doux)}
+dd{margin:0;font-weight:500}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--trait)}
+th{font:600 13px var(--sans);color:var(--noisette)}
+td.m,th.m{text-align:right;white-space:nowrap}
+tr.total td{border-bottom:0;border-top:2px solid var(--chocolat);font:600 18px var(--serif)}
+.cases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}
+.cases li{display:flex;gap:8px;align-items:baseline}
+.cases li::before{content:"";flex:none;width:13px;height:13px;border:1.5px solid var(--chocolat);border-radius:2px;transform:translateY(2px)}
+.ligne{display:inline-block;min-width:110px;border-bottom:1px solid var(--chocolat)}
+.message{font-style:italic}
+.mot{margin-top:18px;border-top:1.5px dashed var(--doux);padding-top:12px;display:flex;gap:16px;align-items:center}
+.mot .ciseaux{font-size:13px;color:var(--doux);white-space:nowrap}
+.mot div{flex:1;border:1px solid var(--trait);border-radius:8px;padding:12px 16px;text-align:center}
+.mot p{margin:0}
+.mot .merci{font:600 20px var(--serif)}
+footer{margin-top:14px;color:var(--doux);font-size:12px;text-align:center}
+@media (max-width:700px){.feuille{padding:20px 16px}.grille,.cases{grid-template-columns:1fr}h1{font-size:28px}}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barre,.exemple{display:none}
+  .feuille{margin:0;box-shadow:none;width:210mm;min-height:auto;padding:11mm 13mm 8mm;font-size:13.5px}
+  h1{font-size:30px}
+  .grille{gap:9px;margin-top:10px}
+  .bloc{padding:8px 11px}
+  table{margin-top:10px}
+  th,td{padding:5px 10px}
+  .mot{margin-top:12px;padding-top:9px}
+  .mot div{padding:9px 14px}
+  footer{margin-top:9px}
+}
+</style>
+</head>
+<body>
+<div class="barre">
+  <p>Imprime ce bon et garde-le avec le colis pendant que tu le prépares.</p>
+  <button type="button" onclick="window.print()">Imprimer le bon</button>
+</div>
+<p class="exemple" id="exemple" hidden>Ceci est un exemple avec une commande inventée. Les vrais bons arrivent dans tes mails de commande, déjà remplis.</p>
+
+<main class="feuille">
+  <header>
+    <div>
+      <div class="marque">réussir.son.ifsi</div>
+      <h1>Bon de commande</h1>
+    </div>
+    <div class="numero"><b data-v="n"></b><span>Commandé le <span data-v="d"></span></span></div>
+  </header>
+
+  <div class="grille">
+    <section class="bloc destinataire">
+      <h2>Destinataire, à recopier sur l’étiquette</h2>
+      <p class="grand"><span data-v="pn"></span> <span data-v="nm"></span></p>
+      <p data-v="ad"></p>
+      <p data-v="co"></p>
+      <p><span data-v="cp"></span> <span data-v="vi"></span></p>
+      <p style="margin-top:6px">Téléphone : <b data-v="te"></b></p>
+      <p>Mail : <b data-v="em"></b></p>
+    </section>
+    <section class="bloc">
+      <h2>Livraison</h2>
+      <dl>
+        <dt>Transporteur</dt><dd data-v="li"></dd>
+        <dt>Point relais</dt><dd data-v="rl"></dd>
+        <dt>Poids du colis</dt><dd><span data-v="po"></span></dd>
+        <dt>Protection</dt><dd data-v="pr"></dd>
+      </dl>
+    </section>
+  </div>
+
+  <table>
+    <thead><tr><th>Désignation</th><th class="m">Montant</th></tr></thead>
+    <tbody>
+      <tr><td><span data-v="ry"></span> : <b data-v="a"></b></td><td class="m" data-v="px"></td></tr>
+      <tr><td>Frais de port, <span data-v="lc"></span></td><td class="m" data-v="fp"></td></tr>
+      <tr><td>Assurance protection du colis</td><td class="m" data-v="pp"></td></tr>
+      <tr class="total"><td>Total payé par le client</td><td class="m" data-v="t"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grille">
+    <section class="bloc">
+      <h2>Paiement</h2>
+      <dl>
+        <dt>Moyen choisi</dt><dd data-v="pa"></dd>
+        <dt>Reçu le</dt><dd><span class="ligne"></span></dd>
+      </dl>
+    </section>
+    <section class="bloc">
+      <h2>Message du client</h2>
+      <p class="message" data-v="me"></p>
+    </section>
+  </div>
+
+  <section class="bloc" style="margin-top:12px">
+    <h2>Préparation du colis</h2>
+    <ul class="cases">
+      <li>Paiement reçu et vérifié</li>
+      <li>Article vérifié et emballé</li>
+      <li>Petit cadeau ajouté</li>
+      <li>Mot de remerciement glissé</li>
+      <li>Colis pesé : <span class="ligne" style="min-width:70px"></span> g</li>
+      <li>Étiquette achetée avec l’option protection</li>
+      <li>Mail et téléphone du client mis sur l’étiquette</li>
+      <li>Déposé le <span class="ligne" style="min-width:90px"></span></li>
+      <li style="grid-column:1/-1">Numéro de suivi : <span class="ligne" style="min-width:260px"></span></li>
+    </ul>
+  </section>
+
+  <div class="mot">
+    <span class="ciseaux">✂ À découper et glisser dans le colis</span>
+    <div>
+      <p class="merci">Merci <span data-v="pn"></span> pour ta commande !</p>
+      <p>J’espère qu’elle t’aidera dans tes révisions. Courage pour la suite de tes études.</p>
+      <p style="margin-top:6px;color:var(--noisette);font-weight:600">@réussir.son.ifsi3</p>
+    </div>
+  </div>
+
+  <footer>réussir.son.ifsi · shrzd.lamloum@icloud.com · Commande <span data-v="n"></span></footer>
+</main>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var exemple = !q.get('n');
+  var donnees = exemple ? {
+    n: 'RSI-20261224-EXEM', d: '24 décembre 2026', ry: 'Livre', a: 'Fiches de soins infirmiers (exemple)',
+    px: '15,00 €', fp: '5,99 €', pp: '2,00 €', t: '22,99 €', lc: 'Mondial Relay',
+    pn: 'Camille', nm: 'Martin', ad: '12 rue des Lilas', co: 'Bâtiment B, 2e étage', cp: '69003', vi: 'Lyon',
+    te: '06 12 34 56 78', em: 'camille.martin@exemple.fr',
+    li: 'Mondial Relay, en point relais', rl: 'Tabac de la Gare, 3 avenue de la Gare, 69003 Lyon',
+    po: 'environ 900 g (tarif jusqu’à 1 kg)', pr: 'Assurance incluse, jusqu’à 50 €',
+    pa: 'PayPal', me: 'Merci beaucoup, j’ai hâte de le recevoir !'
+  } : {};
+  if (!exemple) q.forEach(function (v, k) { donnees[k] = v; });
+  if (!donnees.lc && donnees.li) donnees.lc = donnees.li.split(',')[0];
+  if (!donnees.me) donnees.me = 'Aucun message.';
+  if (!donnees.co) donnees.co = '';
+  document.querySelectorAll('[data-v]').forEach(function (el) {
+    var v = donnees[el.getAttribute('data-v')];
+    el.textContent = v == null ? '' : v;
+  });
+  document.getElementById('exemple').hidden = !exemple;
+  if (!exemple) document.title = 'Bon de commande ' + donnees.n + ' – réussir.son.ifsi';
+})();
+</script>
+</body>
+</html>

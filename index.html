@@ -367,6 +367,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
           <input type="hidden" name="numero" id="cmd-numero">
           <input type="hidden" name="prix" id="cmd-prix">
           <input type="hidden" name="protection">
+          <input type="hidden" name="bon_a_imprimer" id="cmd-bon">
           <p class="cache"><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
           <input type="hidden" name="article" id="cmd-titre">
           <label>Article<select id="cmd-article" required></select></label>
@@ -739,6 +740,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     document.getElementById('cmd-reponse').value = 'Merci ' + f.prenom.value + ' ! Ta commande ' + numero + ' (' + p.titre + ') est bien enregistrée. Total à payer : ' + totalTexte + ', par ' + f.paiement.value + '. Indique ton numéro de commande ' + numero + ' dans le message de ton paiement. Je prépare ton colis dès réception du paiement, puis ' + l.nom.split(',')[0] + ' t’enverra le suivi par mail jusqu’à la livraison. Récapitulatif de ta commande ci-dessous. réussir.son.ifsi';
     var suite = location.origin + location.pathname + '?merci=' + encodeURIComponent(numero) + '&prenom=' + encodeURIComponent(f.prenom.value) + '&moyen=' + encodeURIComponent(f.paiement.value) + '&total=' + (total != null ? total : '') + '&article=' + encodeURIComponent(p.titre) + '&livraison=' + encodeURIComponent(f.livraison.value) + '#commande';
     document.getElementById('cmd-suite').value = suite;
+    var g = (p && p.poids) || 1000, palier = PALIERS.find(function (x) { return g <= x; });
+    var bon = { n: numero, d: d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }), ry: p.rayon.indexOf('Livre') === 0 ? 'Livre' : p.rayon, a: p.titre,
+      px: euros(p.prix), fp: euros(fraisDe(l, p)), pp: euros(l.protection), t: totalTexte, li: f.livraison.value,
+      rl: f.point_relais.value, po: 'environ ' + g + ' g (tarif jusqu’à ' + (palier >= 1000 ? palier / 1000 + ' kg' : palier + ' g') + ')',
+      pr: 'Assurance incluse, jusqu’à ' + l.couverture + ' €',
+      pn: f.prenom.value, nm: f.nom.value, ad: f.adresse.value, co: f.complement.value, cp: f.code_postal.value, vi: f.ville.value,
+      te: f.telephone.value, em: f.email.value, pa: f.paiement.value, me: f.message.value };
+    document.getElementById('cmd-bon').value = location.origin + '/bon.html?' + new URLSearchParams(bon).toString();
     document.getElementById('cmd-valider').textContent = 'Envoi en cours…';
   });
   // Retour après l'envoi de la commande : récapitulatif et bouton de paiement
