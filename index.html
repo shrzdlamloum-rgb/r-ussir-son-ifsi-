@@ -6,439 +6,424 @@
 <title>réussir.son.ifsi – Révisions pour étudiants infirmiers</title>
 <meta name="description" content="Cours de révision en PDF pour étudiants infirmiers, rangés par semestre et par bloc du référentiel 2026, avec la correspondance de l'ancien programme de 2009.">
 <meta name="theme-color" content="#2E1F1A">
-<link rel="preload" href="polices/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="polices/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/allura-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Schibsted';src:url(polices/schibsted-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Schibsted';src:url(polices/schibsted-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Schibsted';src:url(polices/schibsted-grotesk-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:'Schibsted';src:url(polices/schibsted-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Schibsted';src:url(polices/schibsted-grotesk-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Schibsted';src:url(polices/schibsted-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Bodoni';src:url(polices/bodoni-moda-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Bodoni';src:url(polices/bodoni-moda-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Bodoni';src:url(polices/bodoni-moda-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Jost';src:url(polices/jost-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Jost';src:url(polices/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Jost';src:url(polices/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Allura';src:url(polices/allura-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 
 :root{
-  --sable:#F2EDE6; --sable-fonce:#E8E0D5; --lin:#FBF8F4; --trait:#D9CEBF;
-  --chocolat:#2E1F1A; --brun:#5E4A40; --noyer:#7A4E33;
-  --caramel:#C08552; --caramel-clair:#EFDDC8;
-  --olive:#6B7F3A; --olive-fonce:#55662B; --olive-clair:#E2E6D0;
-  --titre:'Schibsted','Helvetica Neue',Arial,sans-serif;
-  --texte:'Schibsted','Helvetica Neue',Arial,sans-serif;
-  --entree:cubic-bezier(.2,.75,.25,1);
-  --max:1180px;
+  --creme:#FBF8F4; --nude:#F2E9DF; --beige:#E7DACB; --trait:#E0D2C2;
+  --moka:#8C6A55; --caramel:#B98A5E; --chocolat:#2E1F1A; --brun:#6B5548; --sable-texte:#D9CBBB;
+  --serif:'Bodoni',Didot,'Bodoni 72',Georgia,serif;
+  --sans:'Jost','Futura','Century Gothic',system-ui,sans-serif;
+  --script:'Allura','Snell Roundhand',cursive;
+  --doux:cubic-bezier(.22,.7,.2,1);
+  --max:1200px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--sable);color:var(--chocolat);font:400 17px/1.62 var(--texte);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,svg{display:block;max-width:100%}
+body{margin:0;background:var(--creme);color:var(--chocolat);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--titre);margin:0;color:var(--chocolat);font-weight:800;letter-spacing:-.022em}
-h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02}
-h2{font-size:clamp(28px,3.3vw,42px);line-height:1.08}
-h3{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;color:var(--chocolat);line-height:1.08}
+h1{font-size:clamp(38px,4.6vw,62px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,3.6vw,50px);letter-spacing:-.005em}
+h3{font-size:22px}
 p{margin:0 0 1em}
-:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-radius:6px}
-.conteneur{max-width:var(--max);margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:4px}
+.conteneur{max-width:var(--max);margin:0 auto;padding:0 32px}
 .cache{position:absolute;left:-9999px}
-.mesure{max-width:62ch}
+.script{font-family:var(--script);font-weight:400;color:var(--caramel);line-height:1;letter-spacing:0;text-transform:none}
+.etiquette-caps{font:500 12.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--moka)}
+.titre-centre{text-align:center;margin-bottom:56px}
+.titre-centre .script{display:block;font-size:46px;margin-bottom:6px}
+.titre-centre h2{text-transform:uppercase;letter-spacing:.06em;font-size:clamp(30px,3.4vw,46px)}
+.titre-centre p{max-width:40em;margin:18px auto 0;color:var(--brun)}
 
-/* Bandeau et en-tête */
-.bandeau{background:var(--olive-fonce);color:var(--lin);text-align:center;font-size:14px;padding:9px 16px;letter-spacing:.01em}
-.entete{position:sticky;top:0;z-index:50;background:rgba(242,237,230,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-.entete.defile{border-bottom-color:var(--trait);background:rgba(251,248,244,.92)}
-.entete .conteneur{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--titre);letter-spacing:-.03em;color:var(--chocolat)}
-.logo svg{width:34px;height:34px}
-.logo b{color:var(--olive);font-weight:800}
-.onglets{position:relative;display:flex;gap:2px;align-items:center}
-.onglets a{position:relative;z-index:1;text-decoration:none;font:600 15px/1 var(--titre);color:var(--brun);padding:11px 14px;border-radius:8px;transition:color .25s}
-.onglets a:hover{color:var(--chocolat)}
-.onglets a[aria-current="page"]{color:var(--lin)}
-.indicateur{position:absolute;z-index:0;top:0;height:100%;background:var(--chocolat);border-radius:8px;transition:left .45s var(--entree),width .45s var(--entree),opacity .2s;opacity:0}
-.menu-bouton{display:none;background:none;border:0;width:46px;height:46px;border-radius:10px;cursor:pointer}
-.menu-bouton span{display:block;width:22px;height:2px;margin:5px auto;background:var(--chocolat);border-radius:2px;transition:transform .35s var(--entree),opacity .2s}
-.menu-ouvert .menu-bouton span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+/* Bandes qui défilent */
+.defile{overflow:hidden;white-space:nowrap;position:relative}
+.defile .piste{display:inline-flex;animation:defile 38s linear infinite}
+.defile .piste span{padding:0 26px;display:inline-flex;align-items:center;gap:26px}
+.defile .piste span::after{content:"✦";font-size:.8em;color:var(--caramel)}
+.defile.inverse .piste{animation-direction:reverse}
+@keyframes defile{to{transform:translateX(-50%)}}
+.bandeau{background:var(--chocolat);color:var(--sable-texte);font:400 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:13px 0}
+.bande-nude{background:var(--nude);border-block:1px solid var(--trait);padding:20px 0;font:400 italic 24px/1 var(--serif);color:var(--moka)}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:50;background:rgba(251,248,244,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
+.entete .haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 32px 8px;max-width:var(--max);margin:0 auto;transition:padding .4s var(--doux)}
+.entete .reseaux-tete{display:flex;gap:14px}
+.entete .reseaux-tete a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--trait);border-radius:50%;transition:background .3s,border-color .3s}
+.entete .reseaux-tete a:hover{background:var(--nude);border-color:var(--caramel)}
+.logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.logo .script{font-size:44px;color:var(--chocolat);transition:font-size .4s var(--doux)}
+.logo .script b{color:var(--caramel);font-weight:400}
+.logo small{font:400 10.5px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--moka);margin-top:4px;transition:opacity .3s,height .3s}
+.entete.reduit .haut{padding-top:10px;padding-bottom:2px}
+.entete.reduit .logo .script{font-size:34px}
+.entete.reduit .logo small{opacity:0;height:0;margin:0}
+.onglets{display:flex;justify-content:center;gap:4px;padding:6px 0 12px}
+.onglets a{position:relative;text-decoration:none;font:400 12.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brun);padding:10px 14px;transition:color .3s}
+.onglets a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;background:var(--caramel);transform:scaleX(0);transition:transform .45s var(--doux)}
+.onglets a:hover,.onglets a[aria-current="page"]{color:var(--chocolat)}
+.onglets a:hover::after,.onglets a[aria-current="page"]::after{transform:scaleX(1)}
+.menu-bouton{display:none;justify-self:end;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.menu-bouton span{display:block;width:24px;height:1.5px;margin:6px auto;background:var(--chocolat);transition:transform .35s var(--doux),opacity .2s}
+.menu-ouvert .menu-bouton span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
 .menu-ouvert .menu-bouton span:nth-child(2){opacity:0}
-.menu-ouvert .menu-bouton span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-ouvert .menu-bouton span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 
 /* Boutons */
-.bouton{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;font:700 16px/1 var(--titre);letter-spacing:-.005em;text-decoration:none;cursor:pointer;border:2px solid transparent;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .2s}
-.bouton::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--entree)}
-.bouton:hover::before{transform:scaleX(1)}
-.bouton:active{transform:scale(.97)}
-.bouton.plein{background:var(--olive);color:var(--lin)}
-.bouton.plein::before{background:var(--chocolat)}
-.bouton.fonce{background:var(--chocolat);color:var(--lin)}
-.bouton.fonce::before{background:var(--olive)}
-.bouton.vide{border-color:var(--chocolat);color:var(--chocolat)}
-.bouton.vide::before{background:var(--chocolat)}
-.bouton.vide:hover{color:var(--lin)}
-.bouton.clair{border-color:var(--lin);color:var(--lin)}
-.bouton.clair::before{background:var(--lin)}
+.bouton{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;font:500 12.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--chocolat);background:transparent;color:var(--chocolat);overflow:hidden;isolation:isolate;transition:color .45s var(--doux),border-color .45s}
+.bouton::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--chocolat);transform:translateY(101%);transition:transform .5s var(--doux)}
+.bouton:hover{color:var(--creme)}
+.bouton:hover::before{transform:none}
+.bouton.plein{background:var(--chocolat);color:var(--creme)}
+.bouton.plein::before{background:var(--caramel)}
+.bouton.clair{border-color:var(--creme);color:var(--creme)}
+.bouton.clair::before{background:var(--creme)}
 .bouton.clair:hover{color:var(--chocolat)}
-.bouton.inactif{border:2px dashed var(--trait);color:var(--brun);cursor:default;font-weight:600}
+.bouton.inactif{border-style:dashed;border-color:var(--trait);color:var(--brun);cursor:default}
 .bouton.inactif::before{display:none}
-.bouton.inactif:active{transform:none}
-.lien-souligne{font:700 16px var(--titre);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .4s var(--entree)}
-.lien-souligne:hover{background-size:100% 2px}
+.bouton.inactif:hover{color:var(--brun)}
 
-/* Apparition au défilement */
-[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--entree),transform .8s var(--entree);transition-delay:calc(var(--i,0) * 90ms)}
+/* Apparitions */
+[data-reveal]{opacity:0;transform:translateY(30px);transition:opacity 1s var(--doux),transform 1s var(--doux);transition-delay:calc(var(--i,0) * 110ms)}
 [data-reveal].vu{opacity:1;transform:none}
 
-/* Tracé du moniteur (élément signature) */
-.trace path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.trace .dessin{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.6,.1,.3,1)}
-.vu .trace .dessin,.trace.vu .dessin{stroke-dashoffset:0}
+/* Emplacements photo */
+.photo{position:relative;overflow:hidden;background:var(--beige)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--doux)}
+.photo:hover img{transform:scale(1.04)}
 
 /* ===== ACCUEIL ===== */
-.hero{position:relative;padding:72px 0 0;overflow:hidden}
-.hero-grille{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
-.hero .signature{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:15px;color:var(--brun);margin-bottom:26px}
-.hero .signature .pastille{display:inline-flex;align-items:center;gap:8px;background:var(--olive-clair);color:var(--olive-fonce);font-weight:700;padding:6px 12px 6px 10px;border-radius:999px;white-space:nowrap}
-.pouls{width:8px;height:8px;border-radius:50%;background:var(--olive);box-shadow:0 0 0 0 rgba(107,127,58,.6);animation:pouls 1.6s infinite}
-@keyframes pouls{0%{box-shadow:0 0 0 0 rgba(107,127,58,.55)}70%{box-shadow:0 0 0 10px rgba(107,127,58,0)}100%{box-shadow:0 0 0 0 rgba(107,127,58,0)}}
-.hero h1 .mot{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.hero h1 .mot > span{display:inline-block;transform:translateY(105%);animation:monte .9s var(--entree) forwards;animation-delay:calc(var(--m) * 55ms + 150ms)}
-@keyframes monte{to{transform:none}}
-.hero .trace{width:min(420px,80%);height:46px;margin:22px 0 22px}
-.hero .trace .dessin{stroke:var(--olive);stroke-width:3;transition-delay:.9s}
-.hero .intro{font-size:19px;color:var(--brun);max-width:34em;opacity:0;animation:fondu .8s var(--entree) 1.1s forwards}
-.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:fondu .8s var(--entree) 1.25s forwards}
-@keyframes fondu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:640px;overflow:hidden}
+.hero-texte{position:relative;display:flex;align-items:center;justify-content:center;padding:70px 48px 150px;background:repeating-linear-gradient(90deg,var(--creme) 0 34px,#F6EFE7 34px 36px,var(--creme) 36px 70px)}
+.cadre{position:relative;text-align:center;max-width:470px;padding:48px 40px;background:rgba(251,248,244,.86);border:1px solid var(--trait)}
+.cadre::before{content:"";position:absolute;inset:8px;border:1px solid var(--trait);pointer-events:none}
+.cadre .ornement{width:120px;height:26px;margin:0 auto 6px;display:block}
+.cadre .ornement path{fill:none;stroke:var(--caramel);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.6s var(--doux) .5s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.cadre .script{font-size:52px;display:block;margin-bottom:4px;opacity:0;animation:apparait 1.2s var(--doux) .3s forwards}
+.cadre h1{font-size:clamp(32px,3.2vw,44px);opacity:0;animation:apparait 1.2s var(--doux) .5s forwards}
+.cadre p{color:var(--brun);font-size:16px;margin:20px 0 28px;opacity:0;animation:apparait 1.2s var(--doux) .7s forwards}
+.cadre .bouton{opacity:0;animation:apparait 1.2s var(--doux) .9s forwards}
+@keyframes apparait{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-visuel{position:relative;min-height:640px}
+.hero-visuel .photo{position:absolute;inset:0}
+.hero-visuel .photo img{animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.texte-courbe{position:absolute;left:0;right:0;bottom:-10px;z-index:3;width:100%;height:190px;pointer-events:none}
+.texte-courbe text{font:400 italic 25px var(--serif);fill:var(--chocolat);letter-spacing:.02em}
 
-/* Pile de fiches */
-.pile{position:relative;height:520px;perspective:1400px}
-.pile-interieur{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--entree)}
-.fiche{position:absolute;left:50%;top:50%;width:330px;height:440px;margin:-220px 0 0 -165px;background:var(--lin);border-radius:6px;box-shadow:0 1px 0 rgba(46,31,26,.06),0 22px 50px -18px rgba(46,31,26,.35);padding:26px 26px 22px;overflow:hidden;transition:transform .7s var(--entree);opacity:0;animation:pose 1s var(--entree) forwards}
-.fiche.f1{transform:translate(-92px,26px) rotate(-11deg);animation-delay:.35s;background:var(--caramel-clair)}
-.fiche.f2{transform:translate(78px,8px) rotate(8deg);animation-delay:.5s;background:#F7EFE5}
-.fiche.f3{transform:rotate(-1.5deg);animation-delay:.65s}
-@keyframes pose{from{opacity:0;margin-top:-150px}to{opacity:1}}
-.pile:hover .f1{transform:translate(-140px,34px) rotate(-15deg)}
-.pile:hover .f2{transform:translate(124px,14px) rotate(12deg)}
-.pile:hover .f3{transform:translateY(-10px) rotate(0)}
-.fiche .entete-fiche{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--titre);color:var(--brun)}
-.fiche .code{background:var(--chocolat);color:var(--lin);padding:5px 9px;border-radius:5px;font:800 13px var(--titre)}
-.fiche h4{font:800 25px/1.08 var(--titre);letter-spacing:-.02em;margin:18px 0 14px}
-.fiche .barre{height:8px;border-radius:4px;background:var(--sable-fonce);margin:9px 0}
-.fiche .tableau{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:18px 0}
-.fiche .tableau i{height:20px;background:var(--sable);border-radius:3px}
-.fiche .tableau i:nth-child(-n+3){background:var(--olive-clair)}
-.fiche .schema{display:flex;align-items:center;gap:0;margin-top:14px}
-.fiche .schema i{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--caramel)}
-.fiche .schema b{flex:1;height:2.5px;background:var(--caramel)}
-.fiche .filigrane{position:absolute;left:-30px;right:-30px;top:52%;text-align:center;transform:rotate(-28deg);font:800 30px var(--titre);color:rgba(46,31,26,.07);letter-spacing:-.01em;pointer-events:none;white-space:nowrap}
-.fiche .pied-fiche{position:absolute;left:26px;right:26px;bottom:18px;display:flex;justify-content:space-between;font-size:11px;color:var(--brun)}
-.etiquette-flottante{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;background:var(--lin);border-radius:12px;padding:12px 16px;box-shadow:0 14px 34px -14px rgba(46,31,26,.4);font:700 15px/1.2 var(--titre);opacity:0;animation:fondu .8s var(--entree) forwards}
-.etiquette-flottante small{display:block;font:400 13px var(--texte);color:var(--brun)}
-.etiquette-flottante .rond{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
-.etiquette-flottante.e1{left:-8px;bottom:150px;animation-delay:1.3s}
-.etiquette-flottante.e2{right:0;bottom:44px;animation-delay:1.45s}
-.flotte{animation:flotte 6s ease-in-out infinite}
-@keyframes flotte{50%{transform:translateY(-10px)}}
+/* Visuel de remplacement : bureau avec tablette et fiches */
+.bureau{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 20%,#F4E9DC 0,#E3D0BB 55%,#CDB49A 100%);overflow:hidden}
+.bureau::before{content:"";position:absolute;right:-12%;top:-20%;width:70%;height:90%;background:radial-gradient(closest-side,rgba(255,250,242,.85),rgba(255,250,242,0));filter:blur(8px)}
+.bureau .ombre-feuille{position:absolute;left:-8%;top:-6%;width:56%;height:62%;background:radial-gradient(closest-side,rgba(90,70,50,.18),transparent);transform:rotate(-20deg);filter:blur(20px)}
+.bureau .papier{position:absolute;width:44%;aspect-ratio:3/4;background:#FFFDF9;box-shadow:0 30px 50px -26px rgba(46,31,26,.55);padding:5%;overflow:hidden}
+.bureau .papier.p1{left:8%;top:16%;transform:rotate(-12deg)}
+.bureau .papier.p2{left:22%;top:26%;transform:rotate(-3deg)}
+.bureau .papier i{display:block;height:7px;border-radius:4px;background:#EADDCF;margin-top:9px}
+.bureau .papier b{display:block;font:500 15px/1.1 var(--serif);margin-bottom:12px;color:var(--chocolat)}
+.bureau .papier .surligne{background:#EAD7B8;width:70%}
+.bureau .tablette{position:absolute;right:9%;top:20%;width:46%;aspect-ratio:3/4;background:#1E1512;border-radius:22px;padding:10px;box-shadow:0 40px 60px -30px rgba(46,31,26,.7);transform:rotate(6deg);transition:transform 1s var(--doux)}
+.hero-visuel:hover .tablette{transform:rotate(3deg) translateY(-8px)}
+.bureau .ecran{width:100%;height:100%;border-radius:14px;background:#FFFDF9;padding:12% 10%;position:relative;overflow:hidden}
+.bureau .ecran .code{display:inline-block;font:500 11px var(--sans);letter-spacing:.2em;color:var(--creme);background:var(--chocolat);padding:4px 8px}
+.bureau .ecran h4{margin:12px 0 10px;font:400 clamp(14px,1.6vw,22px)/1.1 var(--serif)}
+.bureau .ecran i{display:block;height:6px;border-radius:3px;background:#EEE3D7;margin-top:8px}
+.bureau .ecran .tab{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
+.bureau .ecran .tab span{height:14px;background:#F3EADF}
+.bureau .ecran .tab span:nth-child(-n+3){background:#E4D3BD}
+.bureau .ecran .fili{position:absolute;left:-20%;right:-20%;top:58%;text-align:center;transform:rotate(-28deg);font:400 italic 18px var(--serif);color:rgba(46,31,26,.08)}
+.bureau .stylo{position:absolute;left:40%;bottom:16%;width:34%;height:9px;border-radius:9px;background:linear-gradient(90deg,#2E1F1A 0 78%,#B98A5E 78% 84%,#2E1F1A 84%);transform:rotate(-24deg);box-shadow:0 10px 14px -6px rgba(46,31,26,.5)}
+.bureau .tasse{position:absolute;right:6%;bottom:8%;width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#6E4A33 0 46%,#FFFDF9 47% 64%,#EFE4D8 65%);box-shadow:0 16px 26px -12px rgba(46,31,26,.55)}
 
-/* Moniteur */
-.moniteur{position:relative;margin-top:64px;background:var(--chocolat);color:var(--lin);overflow:hidden}
-.moniteur .conteneur{display:flex;align-items:center;gap:36px;min-height:118px}
-.moniteur svg{flex:1;height:70px;min-width:0}
-.moniteur .ligne-ecg{fill:none;stroke:#A8BD6A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:180 1100;animation:balaye 3.2s linear infinite}
-.moniteur .ligne-fond{fill:none;stroke:rgba(168,189,106,.16);stroke-width:2}
-@keyframes balaye{from{stroke-dashoffset:1280}to{stroke-dashoffset:0}}
-.moniteur dl{display:flex;gap:34px;margin:0;flex:none}
-.moniteur dt{font:800 30px/1 var(--titre);color:#C9D79A}
-.moniteur dd{margin:6px 0 0;font-size:14px;color:#D7CCC0}
+/* Bande chocolat */
+.manifeste{background:var(--chocolat);color:var(--sable-texte)}
+.manifeste .conteneur{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;padding-top:44px;padding-bottom:44px}
+.manifeste .marque{padding:20px 46px;border-inline:1px solid rgba(185,138,94,.55);text-align:center}
+.manifeste .marque .script{font-size:46px;color:var(--creme)}
+.manifeste .marque small{display:block;font:400 10.5px var(--sans);letter-spacing:.36em;text-transform:uppercase;color:var(--caramel);margin-top:8px}
+.manifeste p{margin:0;font:400 14px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 
 /* Sections */
 .section{padding:110px 0}
-.section.fond-lin{background:var(--lin)}
-.tete-section{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:54px}
-.tete-section p{color:var(--brun);margin:0;max-width:34em}
 
-/* Parcours en trois choix */
-.parcours{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.parcours::before{content:"";position:absolute;left:30px;right:30px;top:30px;height:2px;background:var(--trait)}
-.parcours .progression{position:absolute;left:30px;top:30px;height:2px;width:calc(100% - 60px);background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--entree) .3s}
-.parcours.vu .progression{transform:scaleX(1)}
-.etape-parcours{position:relative}
-.etape-parcours .numero{width:62px;height:62px;border-radius:50%;background:var(--sable);border:2px solid var(--chocolat);display:grid;place-items:center;font:800 24px var(--titre);margin-bottom:24px;transition:background .4s,color .4s,border-color .4s;transition-delay:calc(var(--i) * 500ms + .3s)}
-.parcours.vu .numero{background:var(--chocolat);color:var(--lin)}
-.etape-parcours p{color:var(--brun);margin:10px 0 0}
-.etape-parcours .exemples{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.etape-parcours .exemples span{font:700 13px var(--titre);padding:6px 10px;border-radius:6px;background:var(--lin);border:1px solid var(--trait)}
+/* Arches des années */
+.arches{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.arche{display:block;text-align:center;cursor:pointer;background:none;border:0;padding:0}
+.arche .forme{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--nude)}
+.arche .forme .fond{position:absolute;inset:0;display:grid;place-items:center;transition:transform 1.2s var(--doux)}
+.arche .forme .fond img{width:100%;height:100%;object-fit:cover}
+.arche:hover .forme .fond{transform:scale(1.06)}
+.arche .fond.a1{background:linear-gradient(160deg,#F3E8DC,#DCC6AF)}
+.arche .fond.a2{background:linear-gradient(160deg,#E9D8C6,#C9A98A)}
+.arche .fond.a3{background:linear-gradient(160deg,#D8C0A6,#9E7B62)}
+.arche .nombre{font:400 clamp(110px,12vw,170px)/1 var(--serif);color:rgba(46,31,26,.82)}
+.arche .nombre sup{font-size:.32em;vertical-align:top;position:relative;top:.35em;margin-left:4px}
+.arche .ruban{position:absolute;left:0;right:0;bottom:16%;background:rgba(140,106,85,.86);color:var(--creme);padding:14px 10px;transform:translateY(8px);transition:transform .6s var(--doux),background .4s}
+.arche:hover .ruban{transform:none;background:rgba(46,31,26,.9)}
+.arche .ruban .script{font-size:40px;color:var(--creme)}
+.arche .sous{display:block;margin-top:18px;font:400 12.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brun)}
 
-/* Intercalaires des blocs */
-.intercalaires{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:end;padding-top:30px}
-.intercalaire{position:relative;display:flex;flex-direction:column;text-align:left;border:0;cursor:pointer;border-radius:0 12px 12px 12px;padding:26px 22px 22px;min-height:300px;transition:transform .5s var(--entree),box-shadow .5s var(--entree),opacity .8s var(--entree)}
-.intercalaire::before{content:attr(data-lettre);position:absolute;top:-30px;left:var(--onglet,0);width:76px;height:32px;border-radius:10px 10px 0 0;background:inherit;font:800 15px/32px var(--titre);text-align:center;color:inherit}
-.intercalaire:hover,.intercalaire:focus-visible{transform:translateY(-14px);box-shadow:0 28px 40px -22px rgba(46,31,26,.55)}
-.intercalaire .lettre{font:800 86px/.85 var(--titre);letter-spacing:-.05em;opacity:.95}
-.intercalaire .nom{font:700 18px/1.2 var(--titre);margin-top:auto;padding-top:26px}
-.intercalaire .codes{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
-.intercalaire .codes span{font:700 12px var(--titre);padding:4px 7px;border-radius:5px;background:rgba(255,255,255,.16)}
-.intercalaire.clair .codes span{background:rgba(46,31,26,.08)}
-.intercalaire .voir{margin-top:16px;font:700 14px var(--titre);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
-.intercalaire:hover .voir,.intercalaire:focus-visible .voir{opacity:1;transform:none}
+/* Couvertures (blocs, cours, articles) */
+.grille-couvertures{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.couv-carte{display:flex;flex-direction:column;text-align:center;gap:14px}
+.couv{position:relative;aspect-ratio:3/4;background:#FFFDF9;border:1px solid var(--trait);padding:22px 18px;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:0 24px 40px -30px rgba(46,31,26,.5);transition:transform .7s var(--doux),box-shadow .7s var(--doux)}
+.couv-carte:hover .couv{transform:translateY(-10px);box-shadow:0 36px 50px -30px rgba(46,31,26,.6)}
+.couv .haut-couv{font:400 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--moka)}
+.couv .lettre{font:400 96px/1 var(--serif);margin:auto 0 0;color:var(--chocolat)}
+.couv .nom{font:400 italic 15px/1.3 var(--serif);color:var(--brun);margin:0 0 auto;max-width:92%}
+.couv .filet{width:40px;height:1px;background:var(--caramel);margin:14px auto}
+.couv .fili{position:absolute;left:-20%;right:-20%;top:62%;transform:rotate(-28deg);font:400 italic 17px var(--serif);color:rgba(46,31,26,.06);white-space:nowrap}
+.couv .bas-couv{font-family:var(--script);font-size:22px;color:var(--caramel);line-height:1}
+.couv .etiquette{position:absolute;top:14px;right:-34px;transform:rotate(45deg);background:var(--chocolat);color:var(--creme);font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:6px 40px}
+.couv.sombre{background:var(--chocolat);border-color:var(--chocolat)}
+.couv.sombre .lettre,.couv.sombre .titre-couv{color:var(--creme)}
+.couv.sombre .nom,.couv.sombre .haut-couv{color:var(--sable-texte)}
+.couv.sombre .fili{color:rgba(251,248,244,.06)}
+.couv .titre-couv{font:400 24px/1.15 var(--serif);margin:auto 0 0;color:var(--chocolat)}
+.couv.photo-couv{padding:0;border:0}
+.couv.photo-couv img{width:100%;height:100%;object-fit:cover}
+.couv-carte h3{font:400 19px/1.3 var(--serif)}
+.couv-carte .sous-titre{font-size:14px;color:var(--brun);margin-top:-8px}
+.couv-carte .prix{font:400 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--moka)}
+.couv-carte .boutons{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.couv-carte .bouton{min-height:46px;padding:0 16px;font-size:11.5px}
+.couv-carte.fantome .couv{background:transparent;border-style:dashed;box-shadow:none}
+.couv-carte.fantome:hover .couv{transform:none}
 
-/* Contenu des cours */
-.contenu-cours{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.coches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.coches li{display:flex;align-items:center;gap:14px;background:var(--lin);border-radius:10px;padding:16px 18px;font:700 17px var(--titre)}
-.coches svg{width:28px;height:28px;flex:none}
-.coches .case{fill:none;stroke:var(--trait);stroke-width:2}
-.coches .coche{fill:none;stroke:var(--olive);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s var(--entree);transition-delay:calc(var(--i) * 140ms + .2s)}
-.coches.vu .coche{stroke-dashoffset:0}
+/* Atouts */
+.atouts{position:relative;background:var(--nude);padding:100px 0 90px}
+.atouts::before{content:"";position:absolute;left:0;right:0;top:-1px;height:18px;background:radial-gradient(circle at 50% 0,var(--creme) 12px,transparent 13px) 0 0/34px 18px repeat-x}
+.liste-atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.atout svg{display:block;width:64px;height:64px;margin:0 auto 18px}
+.atout svg *{fill:none;stroke:var(--chocolat);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--doux);transition-delay:calc(var(--i,0) * 150ms + .2s)}
+.atout.vu svg *{stroke-dashoffset:0}
+.atout b{display:block;font:500 12.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.atout span{font-size:15px;color:var(--brun)}
 
-/* Duo boutique et offres */
-.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
-.panneau-duo{position:relative;border-radius:16px;padding:44px;min-height:340px;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;transition:transform .5s var(--entree),opacity .8s var(--entree)}
-.panneau-duo:hover{transform:translateY(-6px)}
-.panneau-duo p{max-width:28em}
-.panneau-duo .bas{margin-top:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.panneau-duo.sombre{background:var(--chocolat);color:var(--lin)}
-.panneau-duo.sombre h2{color:var(--lin)}
-.panneau-duo.sombre p{color:#DCCFC2}
-.panneau-duo.olive{background:var(--olive-clair)}
-.panneau-duo.olive p{color:var(--brun)}
-.cartes-volantes{position:absolute;right:40px;bottom:46px;width:190px;height:150px;pointer-events:none}
-.cartes-volantes i{position:absolute;width:130px;height:86px;border-radius:9px;background:var(--caramel);box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:transform .6s var(--entree)}
-.cartes-volantes i:nth-child(1){transform:rotate(-14deg);background:#8B5A3A}
-.cartes-volantes i:nth-child(2){transform:translate(26px,26px) rotate(6deg)}
-.cartes-volantes i:nth-child(3){transform:translate(52px,54px) rotate(18deg);background:var(--lin)}
-.panneau-duo:hover .cartes-volantes i:nth-child(1){transform:translate(-14px,-8px) rotate(-22deg)}
-.panneau-duo:hover .cartes-volantes i:nth-child(3){transform:translate(70px,64px) rotate(26deg)}
+/* Tuiles boutique */
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.tuile{position:relative;display:block;aspect-ratio:5/4;text-decoration:none;overflow:hidden}
+.tuile .fond-tuile{position:absolute;inset:0;transition:transform 1.4s var(--doux)}
+.tuile:hover .fond-tuile{transform:scale(1.05)}
+.tuile .fond-tuile.rayures{background:repeating-linear-gradient(90deg,#F3EADF 0 26px,#E8D9C8 26px 52px)}
+.tuile .fond-tuile.pois{background:radial-gradient(circle,#D9C4AC 1.8px,transparent 2.2px) 0 0/22px 22px,#F3EADF}
+.tuile .fond-tuile img{width:100%;height:100%;object-fit:cover}
+.tuile .etiquette-tuile{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(251,248,244,.92);padding:30px 46px;text-align:center;min-width:58%;transition:padding .6s var(--doux)}
+.tuile:hover .etiquette-tuile{padding:34px 54px}
+.tuile .etiquette-tuile .script{font-size:42px;display:block}
+.tuile .etiquette-tuile h3{font-size:30px;text-transform:uppercase;letter-spacing:.08em}
+.tuile .etiquette-tuile small{display:inline-block;margin-top:14px;font:500 11.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;background:var(--chocolat);color:var(--creme);padding:9px 16px}
 
-/* ===== PAGES INTÉRIEURES ===== */
-.page{animation:entree-page .6s var(--entree)}
-@keyframes entree-page{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.tete-page{position:relative;padding:84px 0 70px;overflow:hidden}
-.tete-page .conteneur{position:relative;z-index:1}
-.tete-page h1{max-width:14em}
-.tete-page p{font-size:19px;color:var(--brun);max-width:36em;margin:20px 0 0}
-.tete-page .trace{position:absolute;right:-40px;bottom:30px;width:min(560px,55%);height:120px;opacity:.9}
-.tete-page .trace .dessin{stroke:var(--caramel);stroke-width:2.5}
-.corps-page{padding:20px 0 110px}
-.titre-section{margin:0 0 24px}
-
-/* Formations */
-.choix-libelle{font:700 15px var(--titre);color:var(--brun);margin:0 0 12px}
-.annees{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:44px}
-.annee{background:var(--lin);border-radius:12px;padding:12px}
-.annee > span{display:block;font:700 13px var(--titre);color:var(--brun);padding:2px 6px 10px}
-.annee div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.semestre{border:0;border-radius:8px;background:var(--sable);padding:14px 10px;font:700 16px var(--titre);cursor:pointer;transition:background .3s,color .3s,transform .2s}
-.semestre:hover{background:var(--sable-fonce)}
-.semestre[aria-pressed="true"]{background:var(--chocolat);color:var(--lin)}
-.semestre:active{transform:scale(.97)}
-.onglets-blocs{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
-.onglet-bloc{position:relative;border:0;cursor:pointer;text-align:left;border-radius:12px 12px 0 0;padding:14px 18px 16px;min-width:150px;flex:1;background:var(--sable-fonce);color:var(--chocolat);transition:padding .35s var(--entree),background .3s,color .3s}
-.onglet-bloc .l{font:800 30px/1 var(--titre);letter-spacing:-.03em}
-.onglet-bloc .n{display:block;font:600 13px/1.25 var(--titre);margin-top:6px;opacity:.85}
-.onglet-bloc .c{display:block;font-size:12px;margin-top:8px;opacity:.75}
-.onglet-bloc:hover{padding-bottom:22px}
-.onglet-bloc[aria-pressed="true"]{padding-bottom:26px}
-.panneau-ues{border-radius:0 0 16px 16px;border-top:6px solid var(--chocolat);background:var(--lin);padding:34px;display:grid;grid-template-columns:330px 1fr;gap:34px;transition:border-color .4s}
-.liste-ues{display:flex;flex-direction:column;gap:8px}
-.ue{position:relative;display:grid;grid-template-columns:56px 1fr;gap:4px 12px;text-align:left;border:0;cursor:pointer;border-radius:10px;padding:14px 14px 14px 16px;background:transparent;transition:background .3s}
-.ue::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--couleur,var(--chocolat));transform:scaleY(0);transition:transform .35s var(--entree)}
-.ue:hover{background:var(--sable)}
-.ue[aria-pressed="true"]{background:var(--sable)}
-.ue[aria-pressed="true"]::before{transform:scaleY(1)}
-.ue .code{grid-row:span 2;font:800 24px/1 var(--titre);letter-spacing:-.03em;padding-top:2px}
-.ue .nom{font:700 15px/1.3 var(--titre)}
-.ue .vieux{font-size:13px;color:var(--brun)}
-.detail-ue h2{font-size:clamp(24px,2.6vw,32px)}
-.correspondance{margin:20px 0 30px;padding:18px 20px;border-radius:12px;background:var(--sable)}
-.correspondance p{margin:0 0 10px;font:700 14px var(--titre);color:var(--brun)}
-.puces{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.puces li{font-size:14px;padding:7px 12px;border-radius:8px;background:var(--lin);border:1px solid var(--trait)}
-.anime-contenu > *{animation:fondu .55s var(--entree) both;animation-delay:calc(var(--i,0) * 60ms)}
-
-/* Cartes de produits (cours et articles) */
-.produits{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,250px));gap:26px}
-.produit{display:flex;flex-direction:column;gap:14px}
-.produit .couverture{position:relative;aspect-ratio:3/4;border-radius:6px;background:var(--lin);padding:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 36px -20px rgba(46,31,26,.45);transition:transform .55s var(--entree),box-shadow .55s var(--entree)}
-.produit:hover .couverture{transform:translateY(-8px) rotate(-1.2deg);box-shadow:0 30px 46px -22px rgba(46,31,26,.55)}
-.couverture .bande{position:absolute;left:0;right:0;top:0;height:10px}
-.couverture .petit{font:700 12px var(--titre);opacity:.8}
-.couverture .titre{font:800 22px/1.1 var(--titre);letter-spacing:-.02em;margin-top:14px}
-.couverture .lignes{margin-top:auto}
-.couverture .lignes i{display:block;height:6px;border-radius:3px;background:currentColor;opacity:.12;margin-top:7px}
-.couverture .lignes i:nth-child(2){width:82%}
-.couverture .lignes i:nth-child(3){width:64%}
-.couverture .marque{position:absolute;left:-20px;right:-20px;top:50%;text-align:center;transform:rotate(-28deg);font:800 21px var(--titre);opacity:.08;white-space:nowrap}
-.couverture .etiquette{position:absolute;right:12px;top:20px;background:var(--olive);color:var(--lin);font:700 12px var(--titre);padding:5px 9px;border-radius:5px}
-.produit h3{font-size:18px}
-.produit .sous{font-size:14px;color:var(--brun);margin-top:4px}
-.produit .prix{font:800 22px var(--titre);letter-spacing:-.02em}
-.produit .boutons{display:flex;flex-wrap:wrap;gap:8px}
-.produit .boutons .bouton{min-height:44px;padding:0 16px;font-size:15px}
-.produit.fantome .couverture{background:transparent;border:2px dashed var(--trait);box-shadow:none}
-.produit.fantome:hover .couverture{transform:none}
-.produit.fantome .titre{font-size:64px;opacity:.25}
-.payer{position:relative}
-.payer summary{list-style:none}
-.payer summary::-webkit-details-marker{display:none}
-.payer .choix{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:14px;border-radius:10px;background:var(--sable)}
-.payer .choix small{font-size:13px;color:var(--brun)}
-
-/* Boutique */
-.rangee{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;margin-bottom:64px}
-.totaux{display:flex;flex-direction:column;gap:4px}
-.totaux div{display:flex;justify-content:space-between;align-items:baseline}
-.totaux span{color:var(--brun);font-size:14px}
-.totaux b{font:800 22px var(--titre)}
-.totaux small{font-size:13px;color:var(--brun)}
-.couverture.flashcards{background:var(--caramel-clair);align-items:center;justify-content:center}
-.couverture.flashcards .paquet{position:relative;width:70%;aspect-ratio:3/2}
-.couverture.flashcards .paquet i{position:absolute;inset:0;border-radius:8px;background:var(--lin);box-shadow:0 6px 14px -6px rgba(46,31,26,.4);transition:transform .5s var(--entree)}
-.couverture.flashcards .paquet i:nth-child(1){transform:rotate(-8deg) translate(-8px,6px);background:var(--caramel)}
-.couverture.flashcards .paquet i:nth-child(2){transform:rotate(4deg);background:#8B5A3A}
-.produit:hover .couverture.flashcards .paquet i:nth-child(1){transform:rotate(-16deg) translate(-22px,10px)}
-.produit:hover .couverture.flashcards .paquet i:nth-child(2){transform:rotate(10deg) translate(14px,0)}
-.couverture.flashcards .paquet i:nth-child(3){display:grid;place-items:center;font:800 16px var(--titre);color:var(--chocolat);padding:10px;text-align:center}
-.couverture.livre{background:var(--chocolat);color:var(--lin)}
-
-/* Offres, paiement, contact, à propos */
-.encadres{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}
-.encadre{border-radius:16px;padding:34px;background:var(--lin)}
-.encadre.sombre{background:var(--chocolat);color:var(--lin)}
-.encadre.sombre h2,.encadre.sombre h3{color:var(--lin)}
-.encadre h3{font-size:24px;margin-bottom:10px}
-.encadre p{color:inherit;opacity:.85;margin:0}
-.moyens{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.moyen-liste{background:var(--lin);border-radius:16px;padding:34px}
-.moyen-liste h2{font-size:26px;margin-bottom:8px}
-.moyen-liste > p{color:var(--brun)}
-.moyen{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--trait)}
-.moyen svg{flex:none;width:44px;height:44px;padding:9px;border-radius:10px;background:var(--olive-clair)}
-.moyen b{display:block;font:700 17px var(--titre)}
-.moyen span{color:var(--brun);font-size:15px}
-.securite{display:flex;gap:22px;align-items:flex-start;margin-top:20px;background:var(--chocolat);color:var(--lin);border-radius:16px;padding:34px}
-.securite h2{color:var(--lin);font-size:24px;margin-bottom:10px}
-.securite p{color:#DCCFC2;margin:0 0 8px}
-.apropos{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
-.carte-profil{position:relative;aspect-ratio:4/5;border-radius:16px;background:var(--chocolat);color:var(--lin);padding:34px;display:flex;flex-direction:column;overflow:hidden}
-.carte-profil .initiale{font:800 160px/.8 var(--titre);letter-spacing:-.06em;color:var(--caramel)}
-.carte-profil .trace{position:absolute;left:0;right:0;top:46%;height:90px}
-.carte-profil .trace .dessin{stroke:#A8BD6A;stroke-width:2.5}
-.carte-profil .bas{margin-top:auto}
-.carte-profil .bas b{display:block;font:800 26px var(--titre)}
-.carte-profil .bas span{color:#DCCFC2}
-.apropos h2{margin-bottom:20px}
-.apropos p{color:var(--brun);font-size:18px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.reseaux{display:flex;flex-direction:column;margin-bottom:44px}
-.reseaux a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid var(--trait);text-decoration:none;font:700 18px var(--titre);transition:padding .35s var(--entree),color .3s}
-.reseaux a span{font:400 16px var(--texte);color:var(--brun)}
-.reseaux a[href]:hover{padding-left:14px;color:var(--olive-fonce)}
-.q{border-bottom:1px solid var(--trait)}
-.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;font:700 17px var(--titre)}
-.q summary::-webkit-details-marker{display:none}
-.q summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--olive);border-bottom:2.5px solid var(--olive);transform:rotate(45deg) translate(-3px,-3px);transition:transform .35s var(--entree)}
-.q[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
-.q p{color:var(--brun);padding:0 4px 18px;margin:0;animation:fondu .4s var(--entree)}
-.formulaire{background:var(--lin);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:16px}
-.formulaire h2{font-size:28px}
-.formulaire label{display:flex;flex-direction:column;gap:7px;font:700 14px var(--titre)}
-.formulaire input,.formulaire select,.formulaire textarea{font:400 16px var(--texte);color:var(--chocolat);padding:13px 14px;border-radius:10px;border:2px solid var(--trait);background:#fff;transition:border-color .25s,box-shadow .25s}
-.formulaire input:focus,.formulaire select:focus,.formulaire textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 4px var(--olive-clair)}
-.formulaire textarea{min-height:140px;resize:vertical}
-.merci{margin:0;font-weight:700;color:var(--olive-fonce)}
+/* À propos (accueil) */
+.duo-apropos{display:grid;grid-template-columns:1fr 1fr}
+.duo-apropos .texte{background:var(--chocolat);color:var(--sable-texte);padding:90px 70px;display:flex;flex-direction:column;justify-content:center}
+.duo-apropos .texte .script{font-size:64px;color:var(--caramel)}
+.duo-apropos .texte h2{color:var(--creme);text-transform:uppercase;letter-spacing:.08em;font-size:clamp(28px,3vw,40px);margin:6px 0 24px}
+.duo-apropos .texte p{font-size:16px;max-width:34em}
+.duo-apropos .signature{font-family:var(--script);font-size:40px;color:var(--creme);margin-top:14px}
+.duo-apropos .visuel{position:relative;min-height:520px}
 
 /* Pied de page */
-footer{background:var(--chocolat);color:#DCCFC2;padding:70px 0 40px}
-footer .haut{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start;padding-bottom:40px;border-bottom:1px solid rgba(220,207,194,.18)}
-footer .logo{color:var(--lin)}
-footer .logo b{color:#A8BD6A}
-footer .haut p{max-width:28em;margin:16px 0 0}
-footer nav{display:flex;flex-direction:column;gap:10px}
-footer nav a{text-decoration:none;color:var(--lin)}
-footer nav a:hover{color:#C9D79A}
-footer .colonnes{display:flex;gap:70px;flex-wrap:wrap}
-footer .colonnes b{display:block;font:700 14px var(--titre);color:#A89A8C;margin-bottom:12px}
-footer .bas{padding-top:28px;font-size:14px}
+footer{background:var(--chocolat);color:var(--sable-texte);text-align:center}
+footer .bande-pied{background:var(--caramel);color:var(--creme);padding:14px 0;font:400 12.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+footer .bande-pied .piste span::after{color:var(--chocolat)}
+footer .corps-pied{padding:70px 32px 40px}
+footer .logo .script{color:var(--creme);font-size:52px}
+footer .logo small{color:var(--caramel)}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin:34px 0 20px}
+footer nav a{text-decoration:none;font:400 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sable-texte);transition:color .3s}
+footer nav a:hover{color:var(--creme)}
+footer .legal a{font-size:11px;color:#A8988A}
+footer .copyright{font-size:13px;color:#A8988A;margin-top:30px}
+
+/* ===== PAGES INTÉRIEURES ===== */
+.page{animation:entree-page .8s var(--doux)}
+@keyframes entree-page{from{opacity:0}to{opacity:1}}
+.tete-page{position:relative;text-align:center;padding:80px 24px 70px;background:repeating-linear-gradient(90deg,var(--creme) 0 34px,#F6EFE7 34px 36px,var(--creme) 36px 70px);border-bottom:1px solid var(--trait)}
+.tete-page .script{display:block;font-size:54px;margin-bottom:-4px;opacity:0;animation:apparait 1s var(--doux) .15s forwards}
+.tete-page h1{text-transform:uppercase;letter-spacing:.08em;font-size:clamp(34px,4.4vw,58px);opacity:0;animation:apparait 1s var(--doux) .3s forwards}
+.tete-page p{max-width:40em;margin:22px auto 0;color:var(--brun);opacity:0;animation:apparait 1s var(--doux) .45s forwards}
+.corps-page{padding:80px 0 110px}
+.titre-section{font-size:30px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 30px;text-align:center}
+
+/* Formations */
+.choix-libelle{text-align:center;margin:0 0 16px}
+.annees{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}
+.annee{text-align:center}
+.annee > span{display:block;font-family:var(--script);font-size:30px;color:var(--caramel);margin-bottom:8px}
+.annee div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.semestre{border:1px solid var(--trait);background:var(--creme);padding:15px 8px;font:400 12.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.semestre:hover{border-color:var(--chocolat)}
+.semestre[aria-pressed="true"]{background:var(--chocolat);border-color:var(--chocolat);color:var(--creme)}
+.onglets-blocs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:30px}
+.onglet-bloc{position:relative;border:1px solid var(--trait);background:#FFFDF9;cursor:pointer;padding:22px 14px 20px;text-align:center;transition:background .4s,color .4s,border-color .4s,transform .5s var(--doux)}
+.onglet-bloc:hover{transform:translateY(-4px);border-color:var(--caramel)}
+.onglet-bloc .l{display:block;font:400 54px/1 var(--serif)}
+.onglet-bloc .n{display:block;font:400 italic 14px/1.3 var(--serif);margin-top:8px;color:var(--brun)}
+.onglet-bloc .c{display:block;font:400 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:12px;color:var(--moka)}
+.onglet-bloc[aria-pressed="true"]{background:var(--chocolat);border-color:var(--chocolat);color:var(--creme)}
+.onglet-bloc[aria-pressed="true"] .n{color:var(--sable-texte)}
+.onglet-bloc[aria-pressed="true"] .c{color:var(--caramel)}
+.panneau-ues{display:grid;grid-template-columns:340px 1fr;gap:44px;background:var(--nude);padding:44px}
+.liste-ues{display:flex;flex-direction:column}
+.ue{display:grid;grid-template-columns:58px 1fr;gap:2px 14px;text-align:left;border:0;border-bottom:1px solid var(--trait);background:transparent;padding:18px 6px;cursor:pointer;transition:background .3s,padding .4s var(--doux)}
+.ue:hover{padding-left:12px}
+.ue[aria-pressed="true"]{background:var(--creme);padding-left:14px}
+.ue .code{grid-row:span 2;font:400 32px/1 var(--serif)}
+.ue .nom{font:400 italic 16px/1.3 var(--serif)}
+.ue .vieux{font-size:13px;color:var(--brun)}
+.detail-ue h2{font-size:clamp(26px,2.6vw,36px)}
+.correspondance{margin:22px 0 34px;padding:22px 24px;background:var(--creme);border:1px solid var(--trait)}
+.correspondance p{margin:0 0 12px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.puces li{font-size:14px;padding:7px 14px;border:1px solid var(--trait);background:#FFFDF9}
+.produits{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,240px));gap:28px}
+.anime-contenu > *{animation:apparait .7s var(--doux) both;animation-delay:calc(var(--i,0) * 70ms)}
+
+/* Boutique */
+.rangee{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,260px));justify-content:center;gap:30px;margin-bottom:80px}
+.note-vinted{font-size:13px;color:var(--brun)}
+
+/* Offres, paiement, contact, à propos */
+.encadres{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:80px}
+.encadre{padding:44px;background:var(--nude);text-align:center}
+.encadre .script{font-size:40px;display:block}
+.encadre h3{text-transform:uppercase;letter-spacing:.08em;font-size:22px;margin-bottom:14px}
+.encadre p{color:var(--brun);margin:0}
+.encadre.sombre{background:var(--chocolat)}
+.encadre.sombre h3{color:var(--creme)}
+.encadre.sombre p{color:var(--sable-texte)}
+.moyens{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.moyen-liste{background:var(--nude);padding:44px}
+.moyen-liste h2{font-size:28px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.moyen-liste > p{color:var(--brun)}
+.moyen{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-top:1px solid var(--trait)}
+.moyen svg{flex:none;width:48px;height:48px;padding:11px;border:1px solid var(--caramel);border-radius:50%}
+.moyen b{display:block;font:500 12.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+.moyen span{color:var(--brun);font-size:15px}
+.securite{display:flex;gap:24px;align-items:flex-start;margin-top:24px;background:var(--chocolat);color:var(--sable-texte);padding:44px}
+.securite svg{flex:none}
+.securite h2{color:var(--creme);font-size:26px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.securite p{margin:0 0 8px}
+.apropos-page{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.carte-profil{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(170deg,#EADBCB,#B9997E)}
+.carte-profil .contenu-profil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.carte-profil .initiale{font:400 190px/1 var(--serif);color:rgba(46,31,26,.85)}
+.carte-profil .script{font-size:40px;color:var(--creme)}
+.apropos-page .script.grand{font-size:64px;display:block}
+.apropos-page h2{text-transform:uppercase;letter-spacing:.06em;margin:4px 0 24px}
+.apropos-page p{color:var(--brun);font-size:17px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.reseaux{display:flex;flex-direction:column;margin-bottom:50px}
+.reseaux a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid var(--trait);text-decoration:none;font:500 12.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:padding .4s var(--doux)}
+.reseaux a span{font:400 italic 17px var(--serif);letter-spacing:0;text-transform:none;color:var(--brun)}
+.reseaux a[href]:hover{padding-left:14px}
+.q{border-bottom:1px solid var(--trait)}
+.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;font:400 italic 19px/1.3 var(--serif)}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--caramel);transition:transform .4s var(--doux)}
+.q[open] summary::after{transform:rotate(45deg)}
+.q p{color:var(--brun);padding:0 4px 20px;margin:0;animation:apparait .5s var(--doux)}
+.formulaire{background:var(--nude);padding:44px;display:flex;flex-direction:column;gap:18px}
+.formulaire h2{font-size:30px;text-transform:uppercase;letter-spacing:.08em}
+.formulaire label{display:flex;flex-direction:column;gap:8px;font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brun)}
+.formulaire input,.formulaire select,.formulaire textarea{font:400 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--chocolat);padding:14px;border:1px solid var(--trait);background:var(--creme);border-radius:0;transition:border-color .3s}
+.formulaire input:focus,.formulaire select:focus,.formulaire textarea:focus{outline:none;border-color:var(--chocolat)}
+.formulaire textarea{min-height:140px;resize:vertical}
+.merci{margin:0;font:400 italic 18px var(--serif);color:var(--moka)}
 
 /* Téléphones et tablettes */
-@media (max-width:1060px){
+@media (max-width:1000px){
+  .entete .haut{grid-template-columns:44px 1fr 44px;padding:12px 20px}
+  .entete .reseaux-tete{visibility:hidden}
+  .logo .script{font-size:36px}
+  .logo small{font-size:9px}
   .menu-bouton{display:block}
-  .onglets{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:4px;padding:18px 20px 26px;background:var(--lin);border-bottom:1px solid var(--trait);box-shadow:0 30px 40px -30px rgba(46,31,26,.4);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .4s var(--entree),opacity .3s,visibility .3s}
+  .onglets{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:center;gap:0;padding:14px 0 26px;background:var(--creme);border-bottom:1px solid var(--trait);transform:translateY(-10px);opacity:0;visibility:hidden;transition:transform .4s var(--doux),opacity .3s,visibility .3s}
   .menu-ouvert .onglets{transform:none;opacity:1;visibility:visible}
-  .onglets a{font-size:19px;padding:15px 16px}
-  .onglets a[aria-current="page"]{background:var(--chocolat)}
-  .indicateur{display:none}
+  .onglets a{font-size:14px;padding:15px 20px}
+  .grille-couvertures{grid-template-columns:repeat(3,1fr)}
+  .liste-atouts{grid-template-columns:1fr 1fr;gap:44px 24px}
 }
-@media (max-width:900px){
-  .hero{padding-top:44px}
-  .hero-grille,.tete-section,.contenu-cours,.duo,.apropos,.contact,.moyens,.encadres{grid-template-columns:1fr}
-  .hero-grille{gap:20px}
-  .pile{height:420px}
-  .fiche{scale:.74}
-  .etiquette-flottante.e1{left:0;bottom:auto;top:14px}
-  .etiquette-flottante.e2{right:0;bottom:14px}
-  .moniteur .conteneur{flex-direction:column;align-items:stretch;gap:14px;padding-top:24px;padding-bottom:26px}
-  .moniteur svg{flex:none;width:100%}
-  .moniteur dl{justify-content:space-between;gap:16px}
+@media (max-width:820px){
+  .conteneur{padding:0 22px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-texte{padding:44px 20px 60px;order:2}
+  .hero-visuel{min-height:420px;order:1}
+  .texte-courbe{display:none}
+  .cadre{padding:38px 24px}
+  .manifeste .conteneur{grid-template-columns:1fr;gap:24px;text-align:center}
+  .manifeste .marque{border-inline:0;border-block:1px solid rgba(185,138,94,.55);padding:20px}
   .section{padding:80px 0}
-  .parcours{grid-template-columns:1fr;gap:34px}
-  .parcours::before{left:30px;right:auto;top:30px;bottom:30px;width:2px;height:auto}
-  .parcours .progression{left:30px;top:30px;width:2px;height:calc(100% - 60px);transform:scaleY(0);transform-origin:top}
-  .parcours.vu .progression{transform:scaleY(1)}
-  .etape-parcours{padding-left:86px}
-  .etape-parcours .numero{position:absolute;left:0;top:0}
-  .intercalaires{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:36px 28px 22px;margin:0 -28px}
-  .intercalaire{flex:0 0 72%;scroll-snap-align:center;min-height:280px}
-  .coches{grid-template-columns:1fr}
-  .panneau-duo{padding:32px;min-height:300px}
+  .arches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -22px;padding:0 22px 10px}
+  .arche{flex:0 0 68%;scroll-snap-align:center}
+  .grille-couvertures{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin:0 -22px;padding:10px 22px 20px}
+  .grille-couvertures .couv-carte{flex:0 0 62%;scroll-snap-align:center}
+  .tuiles,.duo-apropos,.encadres,.moyens,.apropos-page,.contact{grid-template-columns:1fr}
+  .tuile{aspect-ratio:4/5}
+  .duo-apropos .texte{padding:64px 26px}
+  .duo-apropos .visuel{min-height:380px}
   .annees{grid-template-columns:1fr}
-  .onglets-blocs{flex-wrap:nowrap;overflow-x:auto;margin:0 -28px;padding:0 28px}
-  .onglet-bloc{min-width:160px}
-  .panneau-ues{grid-template-columns:1fr;padding:22px;margin:0 -14px}
-  .tete-page{padding:56px 0 50px}
-  .tete-page .trace{width:80%;opacity:.5}
-  .carte-profil{aspect-ratio:auto;min-height:380px}
-}
-@media (max-width:520px){
-  .conteneur{padding:0 20px}
-  .intercalaires{margin:0 -20px;padding-left:20px;padding-right:20px}
-  .onglets-blocs{margin:0 -20px;padding:0 20px}
-  .bouton{width:100%}
-  .hero .actions{flex-direction:column}
-  .moniteur dt{font-size:24px}
-  .formulaire,.moyen-liste,.encadre,.securite{padding:24px}
+  .onglets-blocs{display:flex;overflow-x:auto;margin:0 -22px 26px;padding:6px 22px 10px}
+  .onglet-bloc{flex:0 0 46%}
+  .panneau-ues{grid-template-columns:1fr;padding:26px 18px;margin:0 -22px}
+  .tete-page{padding:56px 20px 50px}
+  .tete-page .script{font-size:44px}
+  .formulaire,.moyen-liste,.encadre,.securite{padding:28px}
   .securite{flex-direction:column}
+  .produits{grid-template-columns:repeat(2,1fr);gap:18px}
+}
+@media (max-width:480px){
+  .bouton{width:100%;padding:0 18px}
+  .liste-atouts{grid-template-columns:1fr}
+  .tuile .etiquette-tuile{padding:22px 24px;min-width:72%}
+  .tuile .etiquette-tuile h3{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;transition-delay:0s !important}
   html{scroll-behavior:auto}
   [data-reveal]{opacity:1;transform:none}
-  .trace .dessin{stroke-dashoffset:0}
-  .moniteur .ligne-ecg{stroke-dasharray:none}
+  .defile .piste{animation:none}
 }
 </style>
 </head>
 <body>
 
-<div class="bandeau">Un cours offert dans chaque bloc, et un aperçu gratuit de tous les autres</div>
+<div class="bandeau defile" aria-label="Un cours offert dans chaque bloc, un aperçu gratuit de chaque cours, des cours en PDF par mail">
+  <div class="piste" aria-hidden="true" id="bandeau-piste"></div>
+</div>
 
 <header class="entete" id="entete">
-  <div class="conteneur">
-    <a class="logo" href="#accueil" aria-label="réussir.son.ifsi, accueil">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2E1F1A"/><path d="M5 18h6l2.5-6 4 12 3-9 2 3H29" fill="none" stroke="#A8BD6A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>réussir<b>.</b>son<b>.</b>ifsi</span>
-    </a>
+  <div class="haut">
+    <div class="reseaux-tete">
+      <a href="https://www.tiktok.com/@réussir.son.ifsi3" target="_blank" rel="noopener" aria-label="TikTok"><svg width="15" height="15" viewBox="0 0 24 24" fill="#2E1F1A" aria-hidden="true"><path d="M16.5 3c.4 2.3 1.8 3.8 4 4v3.2c-1.5 0-2.9-.4-4-1.2v6.6A6.4 6.4 0 1 1 10.1 9v3.3a3.2 3.2 0 1 0 3.2 3.2V3h3.2z"/></svg></a>
+      <a href="#contact" aria-label="Contact"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2E1F1A" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg></a>
+    </div>
+    <a class="logo" href="#accueil" aria-label="réussir.son.ifsi, accueil"><span class="script">réussir<b>.</b>son<b>.</b>ifsi</span><small>Révisions infirmières</small></a>
     <button class="menu-bouton" id="menu-bouton" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="onglets"><span></span><span></span><span></span></button>
-    <nav class="onglets" id="onglets" aria-label="Pages du site">
-      <span class="indicateur" id="indicateur" aria-hidden="true"></span>
-      <a href="#accueil">Accueil</a>
-      <a href="#formations">Formations</a>
-      <a href="#boutique">Boutique</a>
-      <a href="#offres">Offres</a>
-      <a href="#paiement">Paiement</a>
-      <a href="#apropos">À propos</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </div>
+  <nav class="onglets" id="onglets" aria-label="Pages du site">
+    <a href="#accueil">Accueil</a>
+    <a href="#formations">Formations</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#offres">Offres</a>
+    <a href="#paiement">Paiement</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main>
@@ -446,128 +431,91 @@ footer .bas{padding-top:28px;font-size:14px}
 <!-- ACCUEIL -->
 <div class="page" id="page-accueil" data-page="accueil">
   <section class="hero">
-    <div class="conteneur hero-grille">
-      <div>
-        <p class="signature"><span class="pastille"><span class="pouls"></span>Étudiante infirmière</span>Plus de 10 000 personnes révisent avec moi sur TikTok</p>
-        <h1 id="titre-accueil">Les révisions que j'aurais aimé avoir dès le premier semestre.</h1>
-        <svg class="trace" viewBox="0 0 420 46" preserveAspectRatio="none" aria-hidden="true"><path class="dessin" pathLength="1" d="M2 30 H150 L162 30 L172 8 L184 42 L196 18 L204 30 H262 L270 24 L278 30 H418"/></svg>
-        <p class="intro">Des cours clairs et complets, rangés par semestre et par bloc du référentiel 2026, envoyés en PDF par mail. Faits par une étudiante infirmière, pour les étudiants infirmiers.</p>
-        <div class="actions">
-          <a class="bouton plein" href="#formations">Voir les formations</a>
-          <a class="bouton vide" href="#offres">Les cours offerts</a>
-        </div>
-      </div>
-      <div class="pile" id="pile" aria-hidden="true">
-        <div class="pile-interieur" id="pile-interieur">
-          <div class="fiche f1"><div class="entete-fiche"><span class="code">C1</span><span>Semestre 2</span></div><h4>Éducation thérapeutique du patient</h4><div class="barre"></div><div class="barre" style="width:70%"></div><div class="filigrane">@réussir.son.ifsi3</div></div>
-          <div class="fiche f2"><div class="entete-fiche"><span class="code">B1</span><span>Semestre 1</span></div><h4>Processus inflammatoires et infectieux</h4><div class="barre"></div><div class="barre" style="width:84%"></div><div class="filigrane">@réussir.son.ifsi3</div></div>
-          <div class="fiche f3">
-            <div class="entete-fiche"><span class="code">A1</span><span>Semestre 1</span></div>
-            <h4>Raisonnement et démarche clinique</h4>
-            <div class="barre"></div><div class="barre" style="width:88%"></div><div class="barre" style="width:64%"></div>
-            <div class="tableau"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="schema"><i></i><b></b><i></i><b></b><i></i></div>
-            <div class="filigrane">@réussir.son.ifsi3</div>
-            <div class="pied-fiche"><span>Usage personnel</span><span>Page 1</span></div>
-          </div>
-        </div>
-        <div class="etiquette-flottante e1"><span class="rond" style="background:var(--olive-clair)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55662B" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span>Aperçu gratuit<small>de chaque cours</small></span></div>
-        <div class="etiquette-flottante e2"><span class="rond" style="background:var(--caramel-clair)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A4E33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>En PDF par mail<small>avec ton nom sur chaque page</small></span></div>
+    <div class="hero-texte">
+      <div class="cadre">
+        <svg class="ornement" viewBox="0 0 120 26" aria-hidden="true"><path pathLength="1" d="M2 15 H44 L50 15 L55 4 L61 23 L66 9 L70 15 H118"/></svg>
+        <span class="script">Mes révisions</span>
+        <h1>Les cours que j'aurais aimé avoir dès le premier semestre</h1>
+        <p>Des cours clairs et complets, rangés par semestre et par bloc du référentiel 2026, envoyés en PDF par mail. Faits par une étudiante infirmière, pour les étudiants infirmiers.</p>
+        <a class="bouton" href="#formations">Découvrir les formations</a>
       </div>
     </div>
-    <div class="moniteur" aria-label="Le site en chiffres">
-      <div class="conteneur">
-        <svg viewBox="0 0 640 70" preserveAspectRatio="none" aria-hidden="true">
-          <path class="ligne-fond" d="M0 40 H90 L100 40 L110 12 L122 62 L134 28 L142 40 H250 L258 34 L266 40 H330 L340 40 L350 12 L362 62 L374 28 L382 40 H490 L498 34 L506 40 H560 L570 40 L580 12 L592 62 L604 28 L612 40 H640"/>
-          <path class="ligne-ecg" d="M0 40 H90 L100 40 L110 12 L122 62 L134 28 L142 40 H250 L258 34 L266 40 H330 L340 40 L350 12 L362 62 L374 28 L382 40 H490 L498 34 L506 40 H560 L570 40 L580 12 L592 62 L604 28 L612 40 H640"/>
-        </svg>
-        <dl>
-          <div><dt>6</dt><dd>semestres</dd></div>
-          <div><dt>5</dt><dd>blocs du référentiel 2026</dd></div>
-          <div><dt>15</dt><dd>unités, avec l'ancien programme</dd></div>
-        </dl>
+    <div class="hero-visuel" id="hero-visuel"></div>
+    <svg class="texte-courbe" viewBox="0 0 1400 190" preserveAspectRatio="none" aria-hidden="true">
+      <path id="courbe" d="M-40 150 C 260 30, 520 30, 760 110 S 1200 190, 1460 60" fill="none"/>
+      <text><textPath href="#courbe" startOffset="0%" id="texte-chemin">Faits par une étudiante infirmière ✦ Référentiel 2026 ✦ Ancien programme 2009 ✦ Aperçu gratuit de chaque cours ✦ Faits par une étudiante infirmière ✦ Référentiel 2026 ✦ Ancien programme 2009 ✦ Aperçu gratuit de chaque cours ✦<animate attributeName="startOffset" from="0%" to="-50%" dur="30s" repeatCount="indefinite"/></textPath></text>
+    </svg>
+  </section>
+
+  <section class="manifeste">
+    <div class="conteneur">
+      <div class="marque"><span class="script">réussir.son.ifsi</span><small>Révisions infirmières</small></div>
+      <p>Des supports clairs et complets pour réviser sereinement, même entre deux stages. Chaque cours porte mon nom sur toutes ses pages : il est fait pour toi seul.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="titre-centre" data-reveal><span class="script">choisis ton année</span><h2>Les formations</h2></div>
+      <div class="arches" id="arches"></div>
+    </div>
+  </section>
+
+  <div class="bande-nude defile inverse" aria-hidden="true"><div class="piste" id="bande-semestres"></div></div>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="titre-centre" data-reveal><span class="script">les cinq blocs</span><h2>Le référentiel 2026</h2><p>Chaque bloc rassemble ses unités, avec en face les unités de l'ancien programme de 2009.</p></div>
+      <div class="grille-couvertures" id="couvertures-blocs"></div>
+    </div>
+  </section>
+
+  <section class="atouts">
+    <div class="conteneur">
+      <div class="liste-atouts">
+        <div class="atout" data-reveal style="--i:0"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z"/><circle pathLength="1" cx="32" cy="32" r="8"/></svg><b>Aperçu gratuit</b><span>Les premières pages de chaque cours</span></div>
+        <div class="atout" data-reveal style="--i:1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect pathLength="1" x="8" y="14" width="48" height="36"/><path pathLength="1" d="M8 16l24 18 24-18"/></svg><b>En PDF par mail</b><span>Tu le reçois après ton paiement</span></div>
+        <div class="atout" data-reveal style="--i:2"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M16 6h24l10 10v42H16z"/><path pathLength="1" d="M22 40l20-14M24 22h12M24 50h18"/></svg><b>Ton nom sur chaque page</b><span>Un cours fait pour toi seul</span></div>
+        <div class="atout" data-reveal style="--i:3"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 34h12l4-10 6 20 6-16 4 6h20"/><circle pathLength="1" cx="32" cy="32" r="27"/></svg><b>Ancien et nouveau programme</b><span>Le référentiel 2026 et celui de 2009</span></div>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="conteneur">
-      <div class="tete-section">
-        <h2 data-reveal>Trouve ton cours en trois choix.</h2>
-        <p data-reveal style="--i:1">Tout est rangé comme ton programme. Et si tu es encore sur l'ancien programme de 2009, chaque unité t'indique à quelles anciennes unités elle correspond.</p>
-      </div>
-      <div class="parcours" data-reveal-groupe>
-        <span class="progression" aria-hidden="true"></span>
-        <div class="etape-parcours" style="--i:0"><div class="numero">1</div><h3>Ton semestre</h3><p>Du semestre 1 au semestre 6, sur tes trois années.</p><div class="exemples"><span>Semestre 1</span><span>Semestre 2</span><span>Semestre 3</span></div></div>
-        <div class="etape-parcours" style="--i:1"><div class="numero">2</div><h3>Ton bloc</h3><p>Les cinq blocs de compétences du référentiel 2026.</p><div class="exemples"><span>Bloc A</span><span>Bloc B</span><span>Bloc C</span></div></div>
-        <div class="etape-parcours" style="--i:2"><div class="numero">3</div><h3>Ton unité</h3><p>Avec, en face, les unités de l'ancien programme qui lui correspondent.</p><div class="exemples"><span>A1</span><span>3.1</span><span>3.2</span><span>5.1</span></div></div>
-      </div>
+      <div class="titre-centre" data-reveal><span class="script">la boutique</span><h2>Flashcards et livres</h2><p>Mes flashcards et des livres d'occasion sur les études d'infirmière, à acheter sur Vinted.</p></div>
+      <div class="tuiles" id="tuiles-boutique"></div>
     </div>
   </section>
 
-  <section class="section fond-lin">
-    <div class="conteneur">
-      <div class="tete-section">
-        <h2 data-reveal>Les cinq blocs du référentiel.</h2>
-        <p data-reveal style="--i:1">Choisis un bloc pour voir ses unités et ses cours.</p>
-      </div>
-      <div class="intercalaires" id="intercalaires"></div>
+  <section class="duo-apropos">
+    <div class="texte">
+      <span class="script" data-reveal>Enchantée</span>
+      <h2 data-reveal style="--i:1">Une étudiante infirmière, comme toi</h2>
+      <p data-reveal style="--i:2">Je suis en deuxième année, et plus de 10 000 personnes révisent avec moi sur TikTok. J'ai créé ces cours pour te donner ce que j'aurais voulu trouver en arrivant : des supports complets, clairs et faciles à réviser.</p>
+      <div data-reveal style="--i:3;margin-top:18px"><a class="bouton clair" href="#apropos">Mon histoire</a></div>
+      <span class="signature" data-reveal style="--i:4">@réussir.son.ifsi3</span>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="conteneur contenu-cours">
-      <div>
-        <h2 data-reveal>Tout ce qu'il faut pour réviser, dans chaque cours.</h2>
-        <p data-reveal style="--i:1;color:var(--brun);margin-top:20px" class="mesure">Le cours, mais aussi de quoi t'entraîner avant tes partiels. Chaque PDF porte mon nom sur toutes les pages : il est fait pour toi seul.</p>
-      </div>
-      <ul class="coches" data-reveal-groupe>
-        <li style="--i:0"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="case" x="1" y="1" width="26" height="26" rx="7"/><path class="coche" d="M8 14.5l4 4 8-9"/></svg>Le cours complet</li>
-        <li style="--i:1"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="case" x="1" y="1" width="26" height="26" rx="7"/><path class="coche" d="M8 14.5l4 4 8-9"/></svg>Des tableaux</li>
-        <li style="--i:2"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="case" x="1" y="1" width="26" height="26" rx="7"/><path class="coche" d="M8 14.5l4 4 8-9"/></svg>Des schémas</li>
-        <li style="--i:3"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="case" x="1" y="1" width="26" height="26" rx="7"/><path class="coche" d="M8 14.5l4 4 8-9"/></svg>Des travaux dirigés</li>
-        <li style="--i:4"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="case" x="1" y="1" width="26" height="26" rx="7"/><path class="coche" d="M8 14.5l4 4 8-9"/></svg>Des quiz d'évaluation</li>
-        <li style="--i:5"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="case" x="1" y="1" width="26" height="26" rx="7"/><path class="coche" d="M8 14.5l4 4 8-9"/></svg>Des sujets de partiels</li>
-        <li style="--i:6"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="case" x="1" y="1" width="26" height="26" rx="7"/><path class="coche" d="M8 14.5l4 4 8-9"/></svg>Des flashcards</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="conteneur duo">
-      <a class="panneau-duo sombre" href="#boutique" data-reveal>
-        <div class="cartes-volantes" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h2>La boutique</h2>
-        <p style="margin-top:14px">Mes flashcards et des livres d'occasion sur les études d'infirmière, choisis un par un. Tout s'achète sur Vinted.</p>
-        <div class="bas"><span class="bouton clair">Voir la boutique</span></div>
-      </a>
-      <a class="panneau-duo olive" href="#offres" data-reveal style="--i:1">
-        <h2>Les offres</h2>
-        <p style="margin-top:14px">Un cours offert en entier dans chaque bloc, et un aperçu gratuit de tous les autres.</p>
-        <div class="bas"><span class="bouton fonce">Voir les offres</span></div>
-      </a>
-    </div>
+    <div class="visuel" id="visuel-apropos"></div>
   </section>
 </div>
 
 <!-- FORMATIONS -->
 <div class="page" id="page-formations" data-page="formations" hidden>
   <section class="tete-page">
-    <svg class="trace" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true"><path class="dessin" pathLength="1" d="M0 80 H200 L214 80 L228 24 L246 110 L262 52 L274 80 H380 L392 68 L404 80 H560"/></svg>
-    <div class="conteneur">
-      <h1>Les formations</h1>
-      <p>Choisis ton semestre, puis ton bloc, puis ton unité. Sous chaque unité, tu retrouves les unités de l'ancien programme de 2009 qui lui correspondent.</p>
-    </div>
+    <span class="script">mes cours</span>
+    <h1>Les formations</h1>
+    <p>Choisis ton semestre, puis ton bloc, puis ton unité. Sous chaque unité, tu retrouves les unités de l'ancien programme de 2009 qui lui correspondent.</p>
   </section>
   <section class="corps-page">
     <div class="conteneur">
-      <p class="choix-libelle">Ton semestre</p>
+      <p class="etiquette-caps choix-libelle">Ton semestre</p>
       <div class="annees" id="semestres" role="group" aria-label="Choisir un semestre"></div>
-      <p class="choix-libelle">Ton bloc</p>
+      <p class="etiquette-caps choix-libelle">Ton bloc</p>
       <div class="onglets-blocs" id="grille-blocs" role="group" aria-label="Choisir un bloc"></div>
       <div class="panneau-ues" id="panneau">
         <div>
-          <p class="choix-libelle" id="etape-unite"></p>
+          <p class="etiquette-caps" id="etape-unite" style="margin-bottom:8px"></p>
           <div class="liste-ues" id="grille-unites" role="group" aria-label="Choisir une unité"></div>
         </div>
         <div class="detail-ue" id="detail-ue">
@@ -583,11 +531,9 @@ footer .bas{padding-top:28px;font-size:14px}
 <!-- BOUTIQUE -->
 <div class="page" id="page-boutique" data-page="boutique" hidden>
   <section class="tete-page">
-    <svg class="trace" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true"><path class="dessin" pathLength="1" d="M0 80 H200 L214 80 L228 24 L246 110 L262 52 L274 80 H380 L392 68 L404 80 H560"/></svg>
-    <div class="conteneur">
-      <h1>La boutique</h1>
-      <p>Mes flashcards et des livres sur les études d'infirmière, que je sélectionne et revends. Tout s'achète sur mon Vinted : le paiement, la livraison et la protection de ton colis passent par Vinted.</p>
-    </div>
+    <span class="script">ma sélection</span>
+    <h1>La boutique</h1>
+    <p>Mes flashcards et des livres sur les études d'infirmière, que je sélectionne et revends. Tout s'achète sur mon Vinted : le paiement, la livraison et la protection de ton colis passent par Vinted.</p>
   </section>
   <section class="corps-page">
     <div class="conteneur" id="boutique-contenu"></div>
@@ -597,25 +543,17 @@ footer .bas{padding-top:28px;font-size:14px}
 <!-- OFFRES -->
 <div class="page" id="page-offres" data-page="offres" hidden>
   <section class="tete-page">
-    <svg class="trace" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true"><path class="dessin" pathLength="1" d="M0 80 H200 L214 80 L228 24 L246 110 L262 52 L274 80 H380 L392 68 L404 80 H560"/></svg>
-    <div class="conteneur">
-      <h1>Les offres</h1>
-      <p>Un cours offert en entier dans chaque bloc, et un aperçu gratuit de tous les autres cours pour voir le contenu avant d'acheter.</p>
-    </div>
+    <span class="script">pour toi</span>
+    <h1>Les offres</h1>
+    <p>Un cours offert en entier dans chaque bloc, et un aperçu gratuit de tous les autres cours pour voir le contenu avant d'acheter.</p>
   </section>
   <section class="corps-page">
     <div class="conteneur">
       <h2 class="titre-section">Les cours offerts</h2>
-      <div class="produits" id="offerts"></div>
+      <div class="grille-couvertures" id="offerts"></div>
       <div class="encadres">
-        <div class="encadre" data-reveal>
-          <h3>Un aperçu gratuit de chaque cours</h3>
-          <p>Sur chaque cours payant, le bouton « Aperçu » t'ouvre ses premières pages, avec mon nom sur chaque page, comme dans le cours complet.</p>
-        </div>
-        <div class="encadre sombre" data-reveal style="--i:1">
-          <h3>Packs et codes promo</h3>
-          <p>Je les annonce d'abord sur TikTok : abonne-toi à @réussir.son.ifsi3 pour ne pas les rater.</p>
-        </div>
+        <div class="encadre" data-reveal><span class="script">avant d'acheter</span><h3>Un aperçu gratuit</h3><p>Sur chaque cours payant, le bouton « Aperçu » t'ouvre ses premières pages, avec mon nom sur chaque page, comme dans le cours complet.</p></div>
+        <div class="encadre sombre" data-reveal style="--i:1"><span class="script">sur TikTok</span><h3>Packs et codes promo</h3><p>Je les annonce d'abord sur TikTok : abonne-toi à @réussir.son.ifsi3 pour ne pas les rater.</p></div>
       </div>
     </div>
   </section>
@@ -624,17 +562,15 @@ footer .bas{padding-top:28px;font-size:14px}
 <!-- PAIEMENT -->
 <div class="page" id="page-paiement" data-page="paiement" hidden>
   <section class="tete-page">
-    <svg class="trace" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true"><path class="dessin" pathLength="1" d="M0 80 H200 L214 80 L228 24 L246 110 L262 52 L274 80 H380 L392 68 L404 80 H560"/></svg>
-    <div class="conteneur">
-      <h1>Les moyens de paiement</h1>
-      <p>Ta carte n'est jamais enregistrée sur ce site : le paiement se fait toujours sur une page sécurisée du service de paiement.</p>
-    </div>
+    <span class="script">en toute sécurité</span>
+    <h1>Le paiement</h1>
+    <p>Ta carte n'est jamais enregistrée sur ce site : le paiement se fait toujours sur une page sécurisée du service de paiement.</p>
   </section>
   <section class="corps-page">
     <div class="conteneur">
       <div class="moyens" id="moyens"></div>
       <div class="securite" data-reveal>
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#A8BD6A" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#B98A5E" stroke-width="1.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <div>
           <h2>Ta sécurité d'abord</h2>
           <p>Aucun numéro de carte n'est demandé ni conservé sur ce site. Au moment de payer, la page de paiement sécurisée peut te proposer de retenir ta carte pour aller plus vite la prochaine fois.</p>
@@ -648,17 +584,14 @@ footer .bas{padding-top:28px;font-size:14px}
 <!-- À PROPOS -->
 <div class="page" id="page-apropos" data-page="apropos" hidden>
   <section class="section">
-    <div class="conteneur apropos">
-      <div class="carte-profil" data-reveal>
-        <span class="initiale" id="initiale">R</span>
-        <svg class="trace" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="dessin" pathLength="1" d="M0 55 H140 L152 55 L164 14 L178 82 L192 36 L202 55 H280 L290 46 L300 55 H400"/></svg>
-        <div class="bas"><b>@réussir.son.ifsi3</b><span>Plus de 10 000 abonnés sur TikTok</span></div>
-      </div>
+    <div class="conteneur apropos-page">
+      <div class="carte-profil" data-reveal id="carte-profil"><div class="contenu-profil"><span class="initiale" id="initiale">R</span><span class="script">@réussir.son.ifsi3</span></div></div>
       <div>
-        <h2 data-reveal>Enchantée, moi c'est <span id="prenom">[ton prénom]</span>.</h2>
-        <p data-reveal style="--i:1">Je suis étudiante infirmière en deuxième année. Sur TikTok, plus de 10 000 personnes me suivent pour réviser avec moi.</p>
-        <p data-reveal style="--i:2">J'ai créé ces cours pour proposer ce que j'aurais voulu trouver en arrivant : des supports complets, clairs et faciles à réviser, même entre deux stages.</p>
-        <div data-reveal style="--i:3;margin-top:28px"><a class="bouton plein" href="https://www.tiktok.com/@réussir.son.ifsi3" target="_blank" rel="noopener">Me suivre sur TikTok</a></div>
+        <span class="script grand" data-reveal>Enchantée</span>
+        <h2 data-reveal style="--i:1">Moi c'est <span id="prenom">[ton prénom]</span></h2>
+        <p data-reveal style="--i:2">Je suis étudiante infirmière en deuxième année. Sur TikTok, plus de 10 000 personnes me suivent pour réviser avec moi.</p>
+        <p data-reveal style="--i:3">J'ai créé ces cours pour proposer ce que j'aurais voulu trouver en arrivant : des supports complets, clairs et faciles à réviser, même entre deux stages.</p>
+        <div data-reveal style="--i:4;margin-top:30px"><a class="bouton plein" href="https://www.tiktok.com/@réussir.son.ifsi3" target="_blank" rel="noopener">Me suivre sur TikTok</a></div>
       </div>
     </div>
   </section>
@@ -667,17 +600,15 @@ footer .bas{padding-top:28px;font-size:14px}
 <!-- CONTACT -->
 <div class="page" id="page-contact" data-page="contact" hidden>
   <section class="tete-page">
-    <svg class="trace" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true"><path class="dessin" pathLength="1" d="M0 80 H200 L214 80 L228 24 L246 110 L262 52 L274 80 H380 L392 68 L404 80 H560"/></svg>
-    <div class="conteneur">
-      <h1>Contact</h1>
-      <p>Une question sur un cours, un article ou un paiement ? Écris-moi, je réponds à tous les messages.</p>
-    </div>
+    <span class="script">écris-moi</span>
+    <h1>Contact</h1>
+    <p>Une question sur un cours, un article ou un paiement ? Je réponds à tous les messages.</p>
   </section>
   <section class="corps-page">
     <div class="conteneur contact">
       <div>
         <div class="reseaux" id="reseaux"></div>
-        <h2 class="titre-section" style="font-size:28px">Tes questions</h2>
+        <h2 class="titre-section" style="text-align:left;font-size:26px">Tes questions</h2>
         <details class="q"><summary>Comment je reçois mon cours ?</summary><p>En PDF par mail, après ton paiement. Le paiement en ligne des formations arrive très bientôt : en attendant, les aperçus et les cours offerts sont déjà disponibles.</p></details>
         <details class="q"><summary>Comment je reçois un livre ou des flashcards ?</summary><p>Tout se passe sur Vinted : clique sur « Acheter sur Vinted » sous l'article, paie sur Vinted et choisis ta livraison. Vinted protège ton achat et te donne le suivi de ton colis jusqu'à sa réception.</p></details>
         <details class="q"><summary>Je peux voir le contenu avant d'acheter ?</summary><p>Oui : chaque cours a un aperçu gratuit avec ses premières pages, et un cours par bloc est offert en entier.</p></details>
@@ -705,18 +636,12 @@ footer .bas{padding-top:28px;font-size:14px}
 </main>
 
 <footer>
-  <div class="conteneur">
-    <div class="haut">
-      <div>
-        <a class="logo" href="#accueil"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#FBF8F4"/><path d="M5 18h6l2.5-6 4 12 3-9 2 3H29" fill="none" stroke="#6B7F3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>réussir<b>.</b>son<b>.</b>ifsi</span></a>
-        <p>Des cours de révision faits par une étudiante infirmière, pour les étudiants infirmiers.</p>
-      </div>
-      <div class="colonnes">
-        <nav aria-label="Pages"><b>Le site</b><a href="#formations">Formations</a><a href="#boutique">Boutique</a><a href="#offres">Offres</a><a href="#contact">Contact</a></nav>
-        <nav aria-label="Informations légales"><b>Informations</b><a href="#contact">Mentions légales</a><a href="#contact">Conditions générales de vente</a><a href="#contact">Politique de confidentialité</a></nav>
-      </div>
-    </div>
-    <div class="bas">© 2026 réussir.son.ifsi. Reproduction et revente des cours interdites.</div>
+  <div class="bande-pied defile" aria-hidden="true"><div class="piste" id="pied-piste"></div></div>
+  <div class="corps-pied">
+    <a class="logo" href="#accueil"><span class="script">réussir.son.ifsi</span><small>Révisions infirmières</small></a>
+    <nav aria-label="Pages"><a href="#formations">Formations</a><a href="#boutique">Boutique</a><a href="#offres">Offres</a><a href="#paiement">Paiement</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
+    <nav class="legal" aria-label="Informations légales"><a href="#contact">Mentions légales</a><a href="#contact">Conditions générales de vente</a><a href="#contact">Politique de confidentialité</a></nav>
+    <div class="copyright">© 2026 réussir.son.ifsi. Reproduction et revente des cours interdites.</div>
   </div>
 </footer>
 
@@ -731,32 +656,41 @@ footer .bas{padding-top:28px;font-size:14px}
   };
   var PRENOM = ''; // ton prénom, pour la page À propos
 
+  // ===== TES PHOTOS (fichiers dans le dossier images) =====
+  var PHOTOS = {
+    accueil: '',          // grande photo de l'accueil (tes fiches ou ta tablette)
+    annees: ['', '', ''], // première, deuxième et troisième année
+    flashcards: '',       // tuile Flashcards
+    livres: '',           // tuile Livres
+    apropos: ''           // photo à côté de « Enchantée »
+  };
+
   // ===== LA BOUTIQUE =====
-  // type : 'flashcards' ou 'livre' ; vinted : lien de l'annonce Vinted (sinon ton profil Vinted)
+  // type : 'flashcards' ou 'livre' ; photo : fichier dans images ; vinted : lien de l'annonce (sinon ton profil)
   var BOUTIQUE = [
-    { rayon: 'Flashcards', type: 'flashcards', titre: '[Nom de tes flashcards]', sous: '[Ce qu’elles contiennent]', prix: null, vinted: '' },
-    { rayon: 'Livres sur les études d\u2019infirmière', type: 'livre', titre: '[Titre du livre]', sous: '[Auteur, édition et état du livre]', prix: null, vinted: '' }
+    { rayon: 'Flashcards', type: 'flashcards', titre: '[Nom de tes flashcards]', sous: '[Ce qu’elles contiennent]', prix: null, photo: '', vinted: '' },
+    { rayon: 'Livres sur les études d\u2019infirmière', type: 'livre', titre: '[Titre du livre]', sous: '[Auteur, édition et état du livre]', prix: null, photo: '', vinted: '' }
   ];
 
   // ===== LES FORMATIONS =====
   var BLOCS = [
-    { id: 'A', nom: 'Sciences infirmières et raisonnement clinique', fond: '#2E1F1A', texte: '#FBF8F4', onglet: '0px', ues: [
+    { id: 'A', nom: 'Sciences infirmières et raisonnement clinique', ues: [
       ['A1', 'Fondements des sciences infirmières et raisonnement clinique'],
       ['A2', 'Législation, déontologie, éthique']] },
-    { id: 'B', nom: 'Pratiques cliniques, qualité et gestion des risques', fond: '#7A4E33', texte: '#FBF8F4', onglet: '22%', ues: [
+    { id: 'B', nom: 'Pratiques cliniques, qualité et gestion des risques', ues: [
       ['B1', 'Sciences biomédicales'],
       ['B2', 'Sciences humaines et sociales'],
       ['B3', 'Pratiques et interventions infirmières'],
       ['B4', 'Démarche qualité et gestion des risques']] },
-    { id: 'C', nom: 'Prévention et promotion de la santé', fond: '#6B7F3A', texte: '#FBF8F4', onglet: '44%', ues: [
+    { id: 'C', nom: 'Prévention et promotion de la santé', ues: [
       ['C1', 'Santé publique, promotion de la santé, prévention, éducation thérapeutique du patient'],
       ['C2', 'Santé environnementale et transition écologique']] },
-    { id: 'D', nom: 'Communication, travail en équipe et leadership', fond: '#C08552', texte: '#2E1F1A', onglet: '22%', ues: [
+    { id: 'D', nom: 'Communication, travail en équipe et leadership', ues: [
       ['D1', 'Savoir-être, communication professionnelle et leadership'],
       ['D2', 'Coordination des activités et des soins, gestion d’une structure'],
       ['D3', 'Formation, développement des compétences et analyse des pratiques professionnelles'],
       ['D4', 'Numérique en santé']] },
-    { id: 'E', nom: 'Démarche scientifique et méthodologie', fond: '#D9CEBF', texte: '#2E1F1A', onglet: '0px', ues: [
+    { id: 'E', nom: 'Démarche scientifique et méthodologie', ues: [
       ['E1', 'Recherche, méthodes, analyse critique et données probantes'],
       ['E2', 'Langue vivante étrangère'],
       ['E3', 'Méthodes de travail et aide à la réussite']] }
@@ -795,63 +729,74 @@ footer .bas{padding-top:28px;font-size:14px}
   function e(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function euros(p) { return p == null ? '[Prix] €' : (p % 1 === 0 ? String(p) : Number(p).toFixed(2).replace('.', ',')) + ' €'; }
   function bouton(lien, texte, style) {
-    return lien ? '<a class="bouton ' + (style || 'vide') + '" href="' + e(lien) + '" target="_blank" rel="noopener">' + texte + '</a>'
+    return lien ? '<a class="bouton ' + (style || '') + '" href="' + e(lien) + '" target="_blank" rel="noopener">' + texte + '</a>'
                 : '<span class="bouton inactif">' + texte + ' bientôt</span>';
   }
+  function img(src, alt) { return '<img src="' + e(src) + '" alt="' + e(alt || '') + '" loading="lazy">'; }
   function blocDe(code) { return BLOCS.filter(function (b) { return b.id === code[0]; })[0]; }
   function nomUe(code) { return blocDe(code).ues.filter(function (u) { return u[0] === code; })[0][1]; }
   function codesAnciens(code) { return (ANCIEN[code] || []).map(function (t) { return t.split(' ')[0]; }); }
+  function repeter(textes, n) { var h = ''; for (var k = 0; k < n; k++) h += textes.map(function (t) { return '<span>' + e(t) + '</span>'; }).join(''); return h; }
 
+  // ===== BANDES QUI DÉFILENT =====
+  document.getElementById('bandeau-piste').innerHTML = repeter(['Un cours offert dans chaque bloc', 'Aperçu gratuit de chaque cours', 'Cours en PDF par mail', 'Référentiel 2026 et ancien programme'], 4);
+  document.getElementById('bande-semestres').innerHTML = repeter(['Semestre 1', 'Semestre 2', 'Semestre 3', 'Semestre 4', 'Semestre 5', 'Semestre 6'], 4);
+  document.getElementById('pied-piste').innerHTML = repeter(['Faits par une étudiante infirmière', 'Pour les étudiants infirmiers', '@réussir.son.ifsi3'], 6);
+  if (calme) { var anim = document.querySelector('#texte-chemin animate'); if (anim) anim.remove(); }
+
+  // ===== VISUELS (photo ou décor) =====
+  function decorBureau() {
+    return '<div class="bureau" aria-hidden="true"><span class="ombre-feuille"></span>'
+      + '<div class="papier p1"><b>Processus inflammatoires</b><i></i><i class="surligne"></i><i></i><i style="width:60%"></i></div>'
+      + '<div class="papier p2"><b>Projet de soins</b><i></i><i></i><i class="surligne"></i><i style="width:70%"></i><i></i></div>'
+      + '<div class="tablette"><div class="ecran"><span class="code">A1</span><h4>Raisonnement et démarche clinique</h4><i></i><i style="width:86%"></i><i style="width:62%"></i><div class="tab"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><i></i><i style="width:70%"></i><span class="fili">@réussir.son.ifsi3</span></div></div>'
+      + '<span class="stylo"></span><span class="tasse"></span></div>';
+  }
+  document.getElementById('hero-visuel').innerHTML = PHOTOS.accueil ? '<div class="photo">' + img(PHOTOS.accueil, 'Mes fiches de révision') + '</div>' : decorBureau();
+  document.getElementById('visuel-apropos').innerHTML = PHOTOS.apropos ? '<div class="photo" style="position:absolute;inset:0">' + img(PHOTOS.apropos, 'Mes révisions') + '</div>' : decorBureau();
+
+  // Arches des trois années
+  document.getElementById('arches').innerHTML = [1, 2, 3].map(function (a, i) {
+    var fond = PHOTOS.annees[i] ? '<div class="fond">' + img(PHOTOS.annees[i], ANNEES[i]) + '</div>' : '<div class="fond a' + a + '"><span class="nombre">' + a + '<sup>' + (a === 1 ? 're' : 'e') + '</sup></span></div>';
+    return '<button class="arche" data-reveal style="--i:' + i + '" data-annee="' + a + '"><div class="forme">' + fond + '<div class="ruban"><span class="script">' + ANNEES[i] + '</span></div></div><span class="sous">Semestres ' + (a * 2 - 1) + ' et ' + (a * 2) + '</span></button>';
+  }).join('');
+
+  // Couvertures des cinq blocs
+  document.getElementById('couvertures-blocs').innerHTML = BLOCS.map(function (b, i) {
+    return '<div class="couv-carte" data-reveal style="--i:' + i + '"><div class="couv' + (i % 2 ? ' sombre' : '') + '"><span class="haut-couv">Bloc</span><span class="lettre">' + b.id + '</span><span class="filet"></span><span class="nom">' + e(b.nom) + '</span><span class="bas-couv">réussir.son.ifsi</span><span class="fili">@réussir.son.ifsi3</span></div>'
+      + '<h3>Bloc ' + b.id + '</h3><div class="sous-titre">' + b.ues.length + ' unités</div><button class="bouton" data-tranche="' + b.id + '">Voir le bloc</button></div>';
+  }).join('');
+
+  // Tuiles de la boutique
+  document.getElementById('tuiles-boutique').innerHTML = [
+    ['Flashcards', 'mes', 'rayures', PHOTOS.flashcards],
+    ['Livres', 'mes', 'pois', PHOTOS.livres]
+  ].map(function (t, i) {
+    return '<a class="tuile" href="#boutique" data-reveal style="--i:' + i + '"><div class="fond-tuile ' + (t[3] ? '' : t[2]) + '">' + (t[3] ? img(t[3], t[0]) : '') + '</div><div class="etiquette-tuile"><span class="script">' + t[1] + '</span><h3>' + t[0] + '</h3><small>Voir</small></div></a>';
+  }).join('');
+
+  // ===== COURS =====
   function carteCours(c, sem, code, i) {
-    var b = blocDe(code), paiement = c.paiement || LIENS.revolut;
-    var h = '<article class="produit" style="--i:' + (i || 0) + '"><div class="couverture"><span class="bande" style="background:' + b.fond + '"></span>'
+    var paiement = c.paiement || LIENS.revolut;
+    var h = '<div class="couv-carte" style="--i:' + (i || 0) + '"><div class="couv">'
       + (c.gratuit ? '<span class="etiquette">Offert</span>' : '')
-      + '<span class="petit" style="margin-top:8px">Semestre ' + sem + ', unité ' + code + '</span><span class="titre">' + e(c.titre) + '</span>'
-      + '<span class="lignes"><i></i><i></i><i></i></span><span class="marque">@réussir.son.ifsi3</span></div>'
-      + '<div><h3>' + e(c.titre) + '</h3><div class="sous">' + e(nomUe(code)) + '</div></div>'
+      + '<span class="haut-couv">Semestre ' + sem + '</span><span class="lettre" style="font-size:64px">' + code + '</span><span class="filet"></span><span class="nom">' + e(c.titre) + '</span><span class="bas-couv">réussir.son.ifsi</span><span class="fili">@réussir.son.ifsi3</span></div>'
+      + '<h3>' + e(c.titre) + '</h3><div class="sous-titre">' + e(nomUe(code)) + '</div>'
       + '<span class="prix">' + (c.gratuit ? 'Gratuit' : euros(c.prix)) + '</span><div class="boutons">';
     if (c.gratuit) h += bouton(c.lien, 'Recevoir gratuitement', 'plein');
-    else h += (paiement ? bouton(paiement, 'Acheter ' + euros(c.prix), 'plein') : '<span class="bouton inactif">Achat bientôt disponible</span>') + bouton(c.apercu, 'Aperçu');
-    return h + '</div></article>';
+    else h += (paiement ? bouton(paiement, 'Acheter', 'plein') : '<span class="bouton inactif">Achat bientôt disponible</span>') + bouton(c.apercu, 'Aperçu');
+    return h + '</div></div>';
   }
 
   // ===== APPARITIONS AU DÉFILEMENT =====
   var observateur = 'IntersectionObserver' in window && !calme ? new IntersectionObserver(function (entrees) {
-    entrees.forEach(function (en) { if (en.isIntersecting) { var el = en.target; el.classList.add('vu'); observateur.unobserve(el); setTimeout(function () { el.style.transitionDelay = '0s'; }, 1600); } });
-  }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' }) : null;
+    entrees.forEach(function (en) { if (en.isIntersecting) { var el = en.target; el.classList.add('vu'); observateur.unobserve(el); setTimeout(function () { el.style.transitionDelay = '0s'; }, 1800); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }) : null;
   function surveiller(racine) {
-    (racine || document).querySelectorAll('[data-reveal],[data-reveal-groupe],.apropos .trace,.carte-profil').forEach(function (el) {
+    (racine || document).querySelectorAll('[data-reveal]').forEach(function (el) {
       if (observateur) observateur.observe(el); else el.classList.add('vu');
     });
   }
-
-  // ===== TITRE DE L'ACCUEIL, MOT PAR MOT =====
-  var titre = document.getElementById('titre-accueil');
-  if (!calme) {
-    titre.innerHTML = titre.textContent.split(' ').map(function (m, i) { return '<span class="mot"><span style="--m:' + i + '">' + e(m) + '</span></span>'; }).join(' ');
-  }
-  var traceAccueil = document.querySelector('.hero .trace');
-  requestAnimationFrame(function () { setTimeout(function () { traceAccueil.classList.add('vu'); }, 60); });
-
-  // Pile de fiches qui suit la souris
-  var pile = document.getElementById('pile'), interieur = document.getElementById('pile-interieur');
-  if (!calme && window.matchMedia('(pointer:fine)').matches) {
-    pile.addEventListener('mousemove', function (ev) {
-      var r = pile.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
-      interieur.style.transform = 'rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 10) + 'deg)';
-    });
-    pile.addEventListener('mouseleave', function () { interieur.style.transform = ''; });
-  }
-
-  // ===== INTERCALAIRES DES BLOCS (ACCUEIL) =====
-  var intercalaires = document.getElementById('intercalaires');
-  intercalaires.innerHTML = BLOCS.map(function (b, i) {
-    var clair = b.texte !== '#FBF8F4';
-    return '<button class="intercalaire' + (clair ? ' clair' : '') + '" data-reveal style="--i:' + i + ';--onglet:' + b.onglet + ';background:' + b.fond + ';color:' + b.texte + '" data-lettre="Bloc ' + b.id + '" data-tranche="' + b.id + '" aria-label="Bloc ' + b.id + ' : ' + e(b.nom) + '">'
-      + '<span class="lettre">' + b.id + '</span><span class="nom">' + e(b.nom) + '</span>'
-      + '<span class="codes">' + b.ues.map(function (u) { return '<span>' + u[0] + '</span>'; }).join('') + '</span>'
-      + '<span class="voir">Voir les unités</span></button>';
-  }).join('');
 
   // ===== FORMATIONS =====
   var etat = { sem: 1, bloc: null, ue: null };
@@ -876,30 +821,28 @@ footer .bas{padding-top:28px;font-size:14px}
     document.getElementById('semestres').innerHTML = hs;
 
     document.getElementById('grille-blocs').innerHTML = blocs.map(function (x, i) {
-      var n = nbCours(sem, x.ues.map(function (u) { return u[0]; })), actif = i === bi;
-      var st = actif ? 'background:' + x.b.fond + ';color:' + x.b.texte : '';
-      return '<button class="onglet-bloc" data-bloc="' + x.b.id + '" aria-pressed="' + actif + '" style="' + st + '"><span class="l">Bloc ' + x.b.id + '</span><span class="n">' + e(x.b.nom) + '</span><span class="c">' + (n ? n + (n > 1 ? ' formations' : ' formation') : 'Bientôt disponible') + '</span></button>';
+      var n = nbCours(sem, x.ues.map(function (u) { return u[0]; }));
+      return '<button class="onglet-bloc" data-bloc="' + x.b.id + '" aria-pressed="' + (i === bi) + '"><span class="l">' + x.b.id + '</span><span class="n">' + e(x.b.nom) + '</span><span class="c">' + (n ? n + (n > 1 ? ' formations' : ' formation') : 'Bientôt disponible') + '</span></button>';
     }).join('');
 
-    document.getElementById('panneau').style.borderTopColor = bloc.b.fond;
     document.getElementById('etape-unite').textContent = 'Ton unité dans le bloc ' + bloc.b.id;
     var liste = document.getElementById('grille-unites');
     liste.innerHTML = bloc.ues.map(function (u, i) {
-      var actif = i === ui, anciens = codesAnciens(u[0]);
-      return '<button class="ue" data-ue="' + u[0] + '" aria-pressed="' + actif + '" style="--couleur:' + (bloc.b.id === 'E' ? '#7A4E33' : bloc.b.fond) + ';--i:' + i + '"><span class="code">' + u[0] + '</span><span class="nom">' + e(u[1]) + '</span><span class="vieux">' + (anciens.length ? 'Ancien programme : ' + anciens.join(', ') : 'Nouvelle unité') + '</span></button>';
+      var anciens = codesAnciens(u[0]);
+      return '<button class="ue" data-ue="' + u[0] + '" aria-pressed="' + (i === ui) + '" style="--i:' + i + '"><span class="code">' + u[0] + '</span><span class="nom">' + e(u[1]) + '</span><span class="vieux">' + (anciens.length ? 'Ancien programme : ' + anciens.join(', ') : 'Nouvelle unité') + '</span></button>';
     }).join('');
 
     var detail = document.getElementById('detail-ue');
     document.getElementById('titre-unite').textContent = code + ' : ' + nomUe(code);
     var anc = ANCIEN[code] || [];
     document.getElementById('correspondance').innerHTML = anc.length
-      ? '<p>Unités de l’ancien programme (2009) qui correspondent à ' + code + '</p><ul class="puces">' + anc.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul>'
+      ? '<p class="etiquette-caps">Ancien programme (2009)</p><ul class="puces">' + anc.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul>'
       : '<p style="margin:0">Nouvelle unité du référentiel 2026 : elle n’existait pas dans l’ancien programme.</p>';
 
     var cours = (COURS[sem] || {})[code] || [];
     document.getElementById('produits').innerHTML = cours.length
       ? cours.map(function (c, i) { return carteCours(c, sem, code, i); }).join('')
-      : '<article class="produit fantome"><div class="couverture"><span class="petit">Unité ' + code + '</span><span class="titre">' + code + '</span><span class="lignes"><i></i><i></i><i></i></span></div><div><h3>Les cours arrivent bientôt</h3><div class="sous">Suis-moi sur TikTok pour savoir quand ils sortent.</div></div></article>';
+      : '<div class="couv-carte fantome"><div class="couv"><span class="haut-couv">Unité</span><span class="lettre" style="font-size:70px;opacity:.35">' + code + '</span><span class="filet"></span><span class="nom">Bientôt disponible</span></div><h3>Les cours arrivent bientôt</h3><div class="sous-titre" style="margin-top:0">Suis-moi sur TikTok pour savoir quand ils sortent.</div></div>';
 
     if (anime && !calme) {
       [detail, anime === 'tout' ? liste : null].forEach(function (el) {
@@ -916,13 +859,16 @@ footer .bas{padding-top:28px;font-size:14px}
     else return;
     formations(anime);
   });
-  intercalaires.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-tranche]'); if (!t) return;
-    var id = t.dataset.tranche;
-    if (!SEMESTRES[etat.sem].some(function (c) { return c[0] === id; })) {
-      for (var s = 1; s <= 6; s++) if (SEMESTRES[s].some(function (c) { return c[0] === id; })) { etat.sem = s; break; }
+  document.getElementById('page-accueil').addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-tranche],[data-annee]'); if (!t) return;
+    if (t.dataset.annee) { etat = { sem: +t.dataset.annee * 2 - 1, bloc: null, ue: null }; }
+    else {
+      var id = t.dataset.tranche;
+      if (!SEMESTRES[etat.sem].some(function (c) { return c[0] === id; })) {
+        for (var s = 1; s <= 6; s++) if (SEMESTRES[s].some(function (c) { return c[0] === id; })) { etat.sem = s; break; }
+      }
+      etat.bloc = id; etat.ue = null;
     }
-    etat.bloc = id; etat.ue = null;
     location.hash = 'formations';
   });
 
@@ -932,15 +878,14 @@ footer .bas{padding-top:28px;font-size:14px}
     BOUTIQUE.forEach(function (p) { if (rayons.indexOf(p.rayon) < 0) rayons.push(p.rayon); });
     document.getElementById('boutique-contenu').innerHTML = rayons.map(function (r) {
       return '<h2 class="titre-section" data-reveal>' + e(r) + '</h2><div class="rangee">' + BOUTIQUE.filter(function (p) { return p.rayon === r; }).map(function (p, i) {
-        var visuel = p.type === 'flashcards'
-          ? '<div class="couverture flashcards"><div class="paquet"><i></i><i></i><i>' + e(p.titre) + '</i></div></div>'
-          : '<div class="couverture livre"><span class="bande" style="background:var(--caramel)"></span><span class="petit" style="margin-top:8px">' + e(p.rayon) + '</span><span class="titre">' + e(p.titre) + '</span><span class="lignes"><i></i><i></i><i></i></span></div>';
+        var visuel = p.photo ? '<div class="couv photo-couv">' + img(p.photo, p.titre) + '</div>'
+          : '<div class="couv' + (p.type === 'livre' ? ' sombre' : '') + '"><span class="haut-couv">' + (p.type === 'livre' ? 'Livre' : 'Flashcards') + '</span><span class="titre-couv">' + e(p.titre) + '</span><span class="filet"></span><span class="bas-couv" style="margin-bottom:auto">réussir.son.ifsi</span></div>';
         var lien = p.vinted || LIENS.vinted;
-        return '<article class="produit" data-reveal style="--i:' + i + '">' + visuel
-          + '<div><h3>' + e(p.titre) + '</h3><div class="sous">' + e(p.sous) + '</div></div>'
-          + '<div class="totaux"><div><span>Prix</span><b>' + euros(p.prix) + '</b></div><small>Paiement, livraison et protection du colis par Vinted.</small></div>'
+        return '<div class="couv-carte" data-reveal style="--i:' + i + '">' + visuel
+          + '<h3>' + e(p.titre) + '</h3><div class="sous-titre">' + e(p.sous) + '</div>'
+          + '<span class="prix">' + euros(p.prix) + '</span>'
           + '<div class="boutons">' + (lien ? '<a class="bouton plein" href="' + e(lien) + '" target="_blank" rel="noopener">Acheter sur Vinted</a>' : '<span class="bouton inactif">Bientôt sur Vinted</span>') + '</div>'
-          + '</article>';
+          + '<span class="note-vinted">Paiement, livraison et protection du colis par Vinted.</span></div>';
       }).join('') + '</div>';
     }).join('');
   }
@@ -962,30 +907,30 @@ footer .bas{padding-top:28px;font-size:14px}
     }
     if (!h) {
       h = BLOCS.map(function (b, i) {
-        return '<article class="produit fantome" data-reveal style="--i:' + i + '"><div class="couverture" style="border-color:' + b.fond + '"><span class="petit">Bloc ' + b.id + '</span><span class="titre" style="color:' + (b.id === 'E' ? '#7A4E33' : b.fond) + ';opacity:.5">' + b.id + '</span><span class="lignes"><i></i><i></i><i></i></span></div><div><h3>' + e(b.nom) + '</h3><div class="sous">Un cours de ce bloc sera offert en entier.</div></div></article>';
+        return '<div class="couv-carte fantome" data-reveal style="--i:' + i + '"><div class="couv"><span class="haut-couv">Bloc</span><span class="lettre" style="opacity:.3">' + b.id + '</span><span class="filet"></span><span class="nom">Cours offert bientôt</span></div><h3>' + e(b.nom) + '</h3><div class="sous-titre" style="margin-top:0">Un cours de ce bloc sera offert en entier.</div></div>';
       }).join('');
     }
     document.getElementById('offerts').innerHTML = h;
   }
 
   // ===== PAIEMENT =====
-  function ico(chemin) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#55662B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + chemin + '</svg>'; }
+  function ico(chemin) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#8C6A55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + chemin + '</svg>'; }
   var I = {
-    carte: ico('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>'),
+    carte: ico('<rect x="2.5" y="5" width="19" height="14"/><path d="M2.5 10h19M6 15h4"/>'),
     revolut: ico('<path d="M7 20V5h6a4 4 0 0 1 0 8H7m6 0l4 7"/>'),
     vinted: ico('<path d="M3 7h18l-2 13H5z"/><path d="M8 7a4 4 0 0 1 8 0"/>'),
     horloge: ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
   };
-  function ligne(icone, titre, texte, action) { return '<div class="moyen">' + icone + '<div><b>' + titre + '</b><span>' + texte + '</span>' + (action ? '<div style="margin-top:12px">' + action + '</div>' : '') + '</div></div>'; }
+  function ligne(icone, titre, texte, action) { return '<div class="moyen">' + icone + '<div><b>' + titre + '</b><span>' + texte + '</span>' + (action ? '<div style="margin-top:14px">' + action + '</div>' : '') + '</div></div>'; }
   function paiement() {
     document.getElementById('moyens').innerHTML =
-      '<div class="moyen-liste" data-reveal><h2>Pour les formations</h2><p>Les cours en PDF, envoyés par mail après ton paiement.</p>'
+      '<div class="moyen-liste" data-reveal><h2>Les formations</h2><p>Les cours en PDF, envoyés par mail après ton paiement.</p>'
       + (LIENS.revolut
         ? ligne(I.carte, 'Carte bancaire', 'Paiement sécurisé, même sans compte Revolut.', bouton(LIENS.revolut, 'Payer par carte', 'plein'))
           + ligne(I.revolut, 'Revolut', 'Paie directement depuis ton application Revolut.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
-        : ligne(I.horloge, 'Le paiement en ligne arrive très bientôt', 'En attendant, tu peux déjà lire les aperçus gratuits et recevoir les cours offerts.', ''))
+        : ligne(I.horloge, 'Bientôt disponible', 'Le paiement en ligne arrive très bientôt. En attendant, tu peux déjà lire les aperçus gratuits et recevoir les cours offerts.', ''))
       + '</div>'
-      + '<div class="moyen-liste" data-reveal style="--i:1"><h2>Pour la boutique</h2><p>Les flashcards et les livres s\u2019achètent uniquement sur Vinted.</p>'
+      + '<div class="moyen-liste" data-reveal style="--i:1"><h2>La boutique</h2><p>Les flashcards et les livres s\u2019achètent uniquement sur Vinted.</p>'
       + ligne(I.vinted, 'Vinted', 'Tu paies sur Vinted, qui s\u2019occupe aussi de la livraison et de la protection de ton colis.', bouton(LIENS.vinted, 'Voir mon Vinted', 'plein'))
       + '</div>';
   }
@@ -1005,18 +950,9 @@ footer .bas{padding-top:28px;font-size:14px}
   }
   if (PRENOM) { document.getElementById('prenom').textContent = PRENOM; document.getElementById('initiale').textContent = PRENOM[0]; }
 
-  // ===== EN-TÊTE, MENU ET INDICATEUR =====
+  // ===== EN-TÊTE ET MENU =====
   var entete = document.getElementById('entete'), corps = document.body;
-  var indicateur = document.getElementById('indicateur');
-  function placerIndicateur() {
-    var actif = document.querySelector('nav.onglets a[aria-current="page"]');
-    if (!actif || getComputedStyle(indicateur).display === 'none') return;
-    indicateur.style.left = actif.offsetLeft + 'px';
-    indicateur.style.width = actif.offsetWidth + 'px';
-    indicateur.style.opacity = 1;
-  }
-  window.addEventListener('scroll', function () { entete.classList.toggle('defile', window.scrollY > 10); }, { passive: true });
-  window.addEventListener('resize', placerIndicateur);
+  window.addEventListener('scroll', function () { entete.classList.toggle('reduit', window.scrollY > 60); }, { passive: true });
   var menuBouton = document.getElementById('menu-bouton');
   function fermerMenu() { corps.classList.remove('menu-ouvert'); menuBouton.setAttribute('aria-expanded', 'false'); menuBouton.setAttribute('aria-label', 'Ouvrir le menu'); }
   menuBouton.addEventListener('click', function () {
@@ -1032,24 +968,18 @@ footer .bas{padding-top:28px;font-size:14px}
   function afficher() {
     var nom = location.hash.replace('#', '') || 'accueil';
     if (PAGES.indexOf(nom) < 0) nom = 'accueil';
-    var changer = function () {
-      document.querySelectorAll('.page').forEach(function (p) { p.hidden = p.dataset.page !== nom; });
-      document.querySelectorAll('nav.onglets a').forEach(function (a) {
-        if (a.getAttribute('href') === '#' + nom) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-      });
-      if (nom === 'formations') formations(premiere ? null : 'tout');
-      window.scrollTo(0, 0);
-      fermerMenu();
-      placerIndicateur();
-      surveiller(document.getElementById('page-' + nom));
-      document.querySelectorAll('#page-' + nom + ' .tete-page .trace').forEach(function (t) { t.classList.remove('vu'); void t.getBoundingClientRect(); setTimeout(function () { t.classList.add('vu'); }, 250); });
-    };
-    changer();
+    document.querySelectorAll('.page').forEach(function (p) { p.hidden = p.dataset.page !== nom; });
+    document.querySelectorAll('nav.onglets a').forEach(function (a) {
+      if (a.getAttribute('href') === '#' + nom) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (nom === 'formations') formations(premiere ? null : 'tout');
+    window.scrollTo(0, 0);
+    fermerMenu();
+    surveiller(document.getElementById('page-' + nom));
     premiere = false;
   }
   window.addEventListener('hashchange', afficher);
   boutique(); offres(); paiement(); contact(); afficher();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placerIndicateur);
 })();
 </script>
 </body>
