@@ -374,7 +374,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
       <div>
         <div class="reseaux" id="reseaux"></div>
         <h2 class="titre-section" style="margin-top:0">Tes questions</h2>
-        <details class="q"><summary>Comment je reçois mon cours ?</summary><p>En PDF par mail. Paie par carte ou par Revolut en indiquant le titre du cours dans le message, et je t'envoie ton PDF dès réception du paiement.</p></details>
+        <details class="q"><summary>Comment je reçois mon cours ?</summary><p>En PDF par mail, après ton paiement. Le paiement en ligne des formations arrive très bientôt : en attendant, les aperçus et les cours offerts sont déjà disponibles.</p></details>
         <details class="q"><summary>Comment je reçois un livre ou des flashcards ?</summary><p>Tout se passe sur Vinted : clique sur « Acheter sur Vinted » sous l'article, paie sur Vinted et choisis ta livraison. Vinted protège ton achat et te donne le suivi de ton colis jusqu'à sa réception.</p></details>
         <details class="q"><summary>Je peux voir le contenu avant d'acheter ?</summary><p>Oui : chaque cours a un aperçu gratuit avec ses premières pages, et un cours par bloc est offert en entier.</p></details>
         <details class="q"><summary>Les cours suivent-ils mon programme ?</summary><p>Ils suivent le nouveau référentiel infirmier de 2026. Si tu es sur l'ancien programme de 2009, chaque unité t'indique à quelles anciennes unités elle correspond.</p></details>
@@ -417,7 +417,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   var LIENS = {
     mail: 'shrzd.lamloum@icloud.com',
     paypal: 'https://www.paypal.me/Lamloumloubna',
-    revolut: 'https://revolut.me/l_lamloum',
+    revolut: '', // lien de paiement Revolut Pro, à ajouter quand le compte Pro sera ouvert
     vinted: '',      // le lien de ton profil Vinted
     tiktok: 'https://www.tiktok.com/@réussir.son.ifsi3'
   };
@@ -510,7 +510,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
     if (c.gratuit) {
       h += bouton(c.lien, 'Recevoir gratuitement', 'rose');
     } else {
-      h += '<div class="ligne-boutons">' + choixPaiement([
+      h += !LIENS.revolut ? '<div class="ligne-boutons"><span class="bouton inactif">Achat bientôt disponible</span>' + bouton(c.apercu, 'Aperçu') + '</div>'
+        : '<div class="ligne-boutons">' + choixPaiement([
         bouton(LIENS.revolut, 'Payer par carte bancaire', 'plein'),
         bouton(LIENS.revolut, 'Payer avec Revolut')
       ], 'Sur la page Revolut, tape le montant exact (' + euros(c.prix) + ') et le titre du cours dans le message. Je t\u2019envoie ton PDF par mail dès réception du paiement.') + bouton(c.apercu, 'Aperçu') + '</div>';
@@ -640,8 +641,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
   function paiement() {
     document.getElementById('moyens').innerHTML =
       '<div class="moyen-liste"><h2>Pour les formations</h2><p>Les cours en PDF, envoyés par mail après ton paiement.</p>'
-      + ligne(I.carte, 'Carte bancaire', 'Paiement sécurisé par Revolut, même sans compte Revolut. Tape le montant exact et le titre du cours dans le message.', bouton(LIENS.revolut, 'Payer par carte'))
-      + ligne(I.revolut, 'Revolut', 'Tape le montant exact et le titre du cours dans le message.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
+      + (LIENS.revolut
+        ? ligne(I.carte, 'Carte bancaire', 'Paiement sécurisé par Revolut, même sans compte Revolut.', bouton(LIENS.revolut, 'Payer par carte'))
+          + ligne(I.revolut, 'Revolut', 'Paie directement depuis ton application Revolut.', bouton(LIENS.revolut, 'Ouvrir Revolut'))
+        : '<p><b>Le paiement en ligne des formations arrive très bientôt.</b> En attendant, tu peux déjà lire les aperçus gratuits et recevoir les cours offerts.</p>')
       + '</div>'
       + '<div class="moyen-liste"><h2>Pour la boutique</h2><p>Les flashcards et les livres sur les études d\u2019infirmière s\u2019achètent uniquement sur Vinted. Tu paies directement sur Vinted, qui s\u2019occupe aussi de la livraison et de la protection de ton colis.</p>'
       + ligne(I.vinted, 'Vinted', 'Clique sur « Acheter sur Vinted » sous l\u2019article, ou retrouve tous mes articles sur mon profil.', bouton(LIENS.vinted, 'Voir mon Vinted'))
