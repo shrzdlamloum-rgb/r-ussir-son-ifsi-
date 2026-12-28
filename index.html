@@ -370,15 +370,21 @@ footer .copyright{font-size:13px;color:#A8988A;margin-top:30px}
   .section{padding:80px 0}
   .arches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -22px;padding:0 22px 10px}
   .arche{flex:0 0 68%;scroll-snap-align:center}
-  .grille-couvertures{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin:0 -22px;padding:10px 22px 20px}
-  .grille-couvertures .couv-carte{flex:0 0 62%;scroll-snap-align:center}
+  .grille-couvertures{grid-template-columns:repeat(2,1fr);gap:30px 16px}
+  .grille-couvertures > :last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - 8px);justify-self:center}
+  .couv{padding:16px 12px}
+  .couv .lettre{font-size:72px}
+  .couv .nom{font-size:13px}
   .tuiles,.duo-apropos,.encadres,.moyens,.apropos-page,.contact{grid-template-columns:1fr}
   .tuile{aspect-ratio:4/5}
   .duo-apropos .texte{padding:64px 26px}
   .duo-apropos .visuel{min-height:380px}
   .annees{grid-template-columns:1fr}
-  .onglets-blocs{display:flex;overflow-x:auto;margin:0 -22px 26px;padding:6px 22px 10px}
-  .onglet-bloc{flex:0 0 46%}
+  .onglets-blocs{grid-template-columns:repeat(2,1fr);gap:10px}
+  .onglets-blocs > :last-child:nth-child(odd){grid-column:1 / -1}
+  .onglet-bloc{padding:16px 10px 14px}
+  .onglet-bloc .l{font-size:42px}
+  .onglet-bloc .n{font-size:13px}
   .panneau-ues{grid-template-columns:1fr;padding:26px 18px;margin:0 -22px}
   .tete-page{padding:56px 20px 50px}
   .tete-page .script{font-size:44px}
